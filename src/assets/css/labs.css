@@ -913,3 +913,159 @@ body.projects .nav-link.nav-projects {
 .lab-lightbox-counter[hidden] {
   display: none !important;
 }
+
+/* Rich Technical Details Layout (Architecture, Tables, Pills, Metrics) */
+.project-details-content h4.lab-section-heading {
+  font-family: 'Share Tech Mono', Consolas, 'Courier New', monospace;
+  font-size: 1.08rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #4ade80 !important;
+  margin: 1.75rem 0 0.75rem 0;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px dashed rgba(0, 255, 65, 0.25);
+}
+
+.project-details-content h4.lab-section-heading:first-child {
+  margin-top: 0;
+}
+
+.lab-arch-figure {
+  margin: 0.9rem auto 1.4rem auto;
+  max-width: 960px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 255, 65, 0.25);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  background: #050d08;
+}
+
+.lab-arch-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lab-arch-diagram {
+  background: rgba(2, 10, 6, 0.85);
+  border: 1px solid rgba(0, 255, 65, 0.25);
+  border-radius: 6px;
+  padding: 1.15rem 1.25rem;
+  margin: 0.75rem 0 1.25rem 0;
+  overflow-x: auto;
+  font-family: 'Share Tech Mono', 'Courier New', Consolas, monospace;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #a7f3d0;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+.lab-arch-diagram code {
+  font-family: inherit;
+  white-space: pre;
+  color: inherit;
+}
+
+.lab-arch-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 0.75rem 0 1.5rem 0;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 255, 65, 0.22);
+  background: rgba(2, 12, 7, 0.65);
+}
+
+.lab-arch-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.lab-arch-table th {
+  font-family: 'Share Tech Mono', Consolas, monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #4ade80;
+  background: rgba(0, 255, 65, 0.08);
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid rgba(0, 255, 65, 0.22);
+}
+
+.lab-arch-table td {
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  vertical-align: top;
+}
+
+.lab-arch-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.lab-arch-table tbody tr:hover {
+  background: rgba(0, 255, 65, 0.04);
+}
+
+.lab-arch-table td:first-child {
+  font-family: 'Share Tech Mono', Consolas, monospace;
+  color: #69f0ae;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lab-pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1.25rem 0;
+}
+
+.lab-pill {
+  font-family: 'Share Tech Mono', Consolas, monospace;
+  font-size: 0.84rem;
+  color: #a7f3d0;
+  background: rgba(0, 255, 65, 0.08);
+  border: 1px solid rgba(0, 255, 65, 0.25);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+.lab-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 0.75rem;
+  margin: 0.75rem 0 1.75rem 0;
+}
+
+.lab-metric-card {
+  background: rgba(2, 12, 7, 0.75);
+  border: 1px solid rgba(0, 255, 65, 0.25);
+  border-radius: 6px;
+  padding: 0.85rem 0.75rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.lab-metric-value {
+  font-family: 'Doto', 'Share Tech Mono', Consolas, monospace;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #00ff41;
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.35);
+  line-height: 1.15;
+}
+
+.lab-metric-label {
+  font-family: 'Share Tech Mono', Consolas, monospace;
+  font-size: 0.78rem;
+  color: #a7f3d0;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
