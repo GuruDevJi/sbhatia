@@ -1,0 +1,107 @@
+---
+layout: base.njk
+---
+
+<div class="blog-container">
+  <!-- Sticky Left Sidebar: shows only the labels that apply to this post -->
+  <aside class="sidebar-nav">
+    <div class="sidebar-header">
+      <span class="sidebar-title">Blog</span>
+    </div>
+    <div class="sidebar-menu" aria-label="Post labels">
+      {% for labelId in labels %}
+        {% set meta = labelId | labelMeta %}
+        <div
+          class="sidebar-link active is-post-label"
+          style="--label-color: {{ meta.color }};"
+        >
+          {% if meta.id == "oracle-erp" %}
+            <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          {% elif meta.id == "oracle-epm" %}
+            <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+          {% elif meta.id == "technical" %}
+            <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          {% elif meta.id == "leadership" %}
+            <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          {% else %}
+            <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+          {% endif %}
+          <span class="sidebar-label-text">{{ meta.name }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </aside>
+
+  <!-- Main Post Content -->
+  <div class="blog-content">
+    <article class="pro-post-reader">
+      <div class="pro-post-sticky-header">
+        <div class="pro-post-sticky-top">
+          <a class="pro-back-btn" href="{{ blogConfig.basePath }}/">
+            <span aria-hidden="true">&larr;</span> Back to Posts
+          </a>
+        </div>
+        <h1 class="pro-post-title">{{ title }}</h1>
+        {% if summary %}
+          <p class="pro-post-summary">{{ summary }}</p>
+        {% endif %}
+        <div class="pro-post-meta">
+          <time datetime="{{ page.date | isoDate }}">{{ page.date | postDate }}</time>
+          <span class="pro-meta-sep" aria-hidden="true">&middot;</span>
+          <span>{{ content | readingTime }}</span>
+          {% if author %}
+            <span class="pro-meta-sep" aria-hidden="true">&middot;</span>
+            <span>{{ author }}</span>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="pro-post-body">
+        {{ content | safe }}
+      </div>
+
+      {% set related = page.url | relatedPosts(labels, collections.blogPosts) %}
+      {% if related.length %}
+        <section class="pro-related-section" aria-labelledby="related-heading">
+          <h2 id="related-heading" class="pro-related-heading">Related Posts</h2>
+          <div class="pro-related-grid">
+            {% for item in related %}
+              <article class="pro-related-card">
+                <div class="pro-label-row">
+                  {% for rLabelId in item.data.labels %}
+                    {% set rMeta = rLabelId | labelMeta %}
+                    <span class="pro-label-badge is-compact" style="--label-color: {{ rMeta.color }};">
+                      <span class="pro-label-dot" aria-hidden="true"></span>
+                      {{ rMeta.name }}
+                    </span>
+                  {% endfor %}
+                </div>
+                <h3 class="pro-related-title">
+                  <a href="{{ item.url }}">{{ item.data.title }}</a>
+                </h3>
+                <p class="pro-related-date">{{ item.date | postDate }}</p>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+    </article>
+  </div>
+</div>

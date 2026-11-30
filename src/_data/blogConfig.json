@@ -1,0 +1,31 @@
+{
+  "basePath": "/blog",
+  "title": "Professional Blog",
+  "subtitle": "Notes on Oracle ERP, EPM, enterprise architecture, and technology leadership.",
+  "labels": [
+    {
+      "id": "oracle-erp",
+      "name": "Oracle ERP",
+      "description": "Notes and unique business processes around financial systems",
+      "color": "#f43f5e"
+    },
+    {
+      "id": "oracle-epm",
+      "name": "Oracle EPM",
+      "description": "Financial close, consolidation, planning, and enterprise data management",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "technical",
+      "name": "Technical",
+      "description": "Architecture, integrations, SQL/OTBI, automation, and AI",
+      "color": "#2dd4bf"
+    },
+    {
+      "id": "leadership",
+      "name": "Leadership",
+      "description": "Enterprise transformation, team building, and IT strategy",
+      "color": "#8b5cf6"
+    }
+  ]
+}

@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simplified Intangible Assets with Oracle Cloud Assets with Daily Rate Calendar</title>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" sizes="32x32">
+  
+  
+    <link rel="stylesheet" href="/assets/css/blog.css" />
+  
+</head>
+<body
+  class="blog"
+  
+>
+  <header>
+    
+    <div class="logo-pill">
+      <a href="/" class="brand-link">
+        <div class="brand-avatar">
+          <img src="/assets/images/sbavatarnbg.png" alt="SB">
+        </div>
+        <span class="brand-name full-name navbar-brand-text">Saurabh Bhatia</span>
+        <span class="brand-name mobile-name">SB</span>
+      </a>
+    </div>
+    
+    <nav>
+      <button class="menu-toggle" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
+        <span class="menu-icon">&#9776;</span>
+      </button>
+      <div class="dock-nav">
+          <a href="/profile/" class="dock-item" data-page="profile">
+            <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span class="dock-label">Profile</span>
+          </a>
+          <a href="/specializations/" class="dock-item" data-page="specializations">
+            <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+            </svg>
+            <span class="dock-label">Specializations</span>
+          </a>
+          <a href="/speaker-gallery/" class="dock-item" data-page="speaker-gallery">
+            <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="22"></line>
+            </svg>
+            <span class="dock-label">Speaker Gallery</span>
+          </a>
+          <a href="/labs/" class="dock-item nav-labs" data-page="labs" aria-label="Labs">
+        <svg class="dock-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" />
+          <line x1="10" y1="2" x2="14" y2="2" />
+        </svg>
+        <span class="dock-label">Labs</span>
+      </a>
+          <a href="/blog/" class="dock-item" data-page="blog">
+            <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span class="dock-label">Blog</span>
+          </a>
+          <a href="/contact/" class="dock-item" data-page="contact">
+            <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span class="dock-label">Contact</span>
+          </a>
+      </div>
+      <div id="mobile-menu" class="mobile-menu-panel" hidden>
+        <a href="/profile/" class="nav-link nav-profile">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>Profile</span>
+        </a>
+        <a href="/specializations/" class="nav-link nav-specializations">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+          </svg>
+          <span>Specializations</span>
+        </a>
+        <a href="/speaker-gallery/" class="nav-link nav-speaker">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+          </svg>
+          <span>Speaker Gallery</span>
+        </a>
+        <a href="/labs/" class="nav-link nav-labs">
+          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" />
+            <line x1="10" y1="2" x2="14" y2="2" />
+          </svg>
+          <span>Labs</span>
+        </a>
+        <a href="/blog/" class="nav-link nav-blog">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          <span>Blog</span>
+        </a>
+        <a href="/contact/" class="nav-link nav-contact">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span>Contact</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    
+<div class="blog-container">
+  <!-- Sticky Left Sidebar: shows only the labels that apply to this post -->
+  <aside class="sidebar-nav">
+    <div class="sidebar-header">
+      <span class="sidebar-title">Blog</span>
+    </div>
+    <div class="sidebar-menu" aria-label="Post labels">
+      
+        
+        <div
+          class="sidebar-link active is-post-label"
+          style="--label-color: #f43f5e;"
+        >
+          
+            <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          
+          <span class="sidebar-label-text">Oracle ERP</span>
+        </div>
+      
+    </div>
+  </aside>
+
+  <!-- Main Post Content -->
+  <div class="blog-content">
+    <article class="pro-post-reader">
+      <div class="pro-post-sticky-header">
+        <div class="pro-post-sticky-top">
+          <a class="pro-back-btn" href="/blog/">
+            <span aria-hidden="true">&larr;</span> Back to Posts
+          </a>
+        </div>
+        <h1 class="pro-post-title">Simplified Intangible Assets with Oracle Cloud Assets with Daily Rate Calendar</h1>
+        
+          <p class="pro-post-summary">End-to-end guide to configuring and managing intangible assets in Oracle Fusion Cloud Assets using a daily rate calendar, custom books, and SLA rules.</p>
+        
+        <div class="pro-post-meta">
+          <time datetime="2026-05-31">May 31, 2026</time>
+          <span class="pro-meta-sep" aria-hidden="true">&middot;</span>
+          <span>6 min read</span>
+          
+        </div>
+      </div>
+
+      <div class="pro-post-body">
+        <div>
+        <h1>Managing Intangible Assets in Oracle Cloud ERP: Beyond Tangible Setup</h1>
+<p><div>
+<h2>Table of Contents</h2>
+<ol>
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#why-use">Why Use Fixed Assets for Intangibles?</a></li>
+<li><a href="#prerequisites">Prerequisites</a></li>
+<li><a href="#configuration">Configuration Steps</a>
+<ul>
+<li><a href="#config-calendar">4.1 Set Up the Daily Asset Calendar &amp; Prorate Calendar</a></li>
+<li><a href="#config-book">4.2 Create the Intangible Asset Book</a></li>
+<li><a href="#config-cat-values">4.3 Create Asset Category Values (Major &amp; Minor)</a></li>
+<li><a href="#config-categories">4.4 Create Asset Categories with GL Account Defaults</a></li>
+<li><a href="#config-depreciation">4.5 Add Depreciation Methods for Specific Lives</a></li>
+<li><a href="#config-sla">4.6 Update SLA Account Rules (including Unplanned Depreciation)</a>
+</li>
+</ul>
+</li>
+<li><a href="#operations">Day-to-Day Operations: The Intangible Asset Lifecycle</a>
+<ul>
+<li><a href="#op-add">5.1 Adding a New Intangible Asset</a></li>
+<li><a href="#op-write-down">5.2 Writing Down Net Book Value (Unplanned Depreciation)</a></li>
+<li><a href="#op-adjust">5.3 Adjusting Intangible Asset Life</a></li>
+<li><a href="#op-retire">5.4 Retiring an Intangible Asset</a></li>
+</ul>
+</li>
+<li><a href="#calculation">How Oracle Calculates Daily Amortization</a></li>
+<li><a href="#lessons">Lessons Learned &amp; Tips</a></li>
+<li><a href="#conclusion">Conclusion</a></li>
+</ol>
+</div></p>
+<p><hr></p>
+<p><h2 id="introduction">1. Introduction</h2>
+<p>When organizations think of Oracle Cloud ERP Fixed Assets, they typically picture tangible assets: buildings,
+computers, and office equipment. However, tracking intangible assets—like Investor Management Agreements
+(IMA), Investor Interest Rights (IIR), trademarks, and goodwill—is equally important.</p>
+<p>A common pitfall is that companies track these intangibles in manually maintained Excel spreadsheets. This
+leads to a monthly chore where someone has to calculate amortization and manually upload journal entries to
+book to the General Ledger. This process is error-prone, lacks scalability, and has limited system controls.
+In this post, we explore how you can leverage Oracle Fixed Assets to fully automate your intangible
+amortization process.</p></p>
+<p><h2 id="why-use">2. Why Use Fixed Assets for Intangibles?</h2>
+<p>Oracle Fixed Assets isn't restricted to physical property. By extending its capabilities, you gain
+significant benefits for intangibles:</p>
+<ul>
+<li><strong>Automated Amortization:</strong> Stop relying on Excel formulas. Oracle computes the exact
+expense automatically based on defined rules.</li>
+<li><strong>GL Integration:</strong> Seamlessly post journal entries using standard Subledger Accounting
+(SLA).</li>
+<li><strong>Audit Trail and Lifecycle Management:</strong> Track additions, write-downs, life adjustments,
+and retirements entirely within the system with robust reporting.</li>
+<li><strong>Daily Amortization vs. Monthly Depreciation:</strong> Unlike typical assets that might use a
+standard monthly depreciation, intangible schedules often require a strict daily amortization rate,
+calculated based on exact start dates and total lifespan.</li>
+</ul></p>
+<p><h2 id="prerequisites">3. Prerequisites</h2>
+<p>Before beginning the configuration, ensure you have:</p>
+<ul>
+<li>An existing Fixed Assets foundation (e.g., your primary corporate book is already up and running).</li>
+<li>Your Fiscal Year Calendar extended far enough into the future to cover the longest intangible asset
+lives (for instance, extending out to 2041).</li>
+<li>A firm understanding of your General Ledger account structure, specifically where you intend to map
+intangible cost, accumulated amortization, and amortization expense.</li>
+</ul></p>
+<p><h2 id="configuration">4. Configuration Steps</h2></p>
+<p><h3 id="config-calendar">4.1 Set Up the Daily Asset Calendar &amp; Prorate Calendar</h3>
+<p>To support a precise daily amortization calculation, load a daily asset calendar and a daily prorate
+calendar. This ensures Oracle allocates exact daily rates rather than broad monthly estimates.</p></p>
+<p><h3 id="config-book">4.2 Create the Intangible Asset Book</h3>
+<p>Configure a dedicated asset book specifically for intangibles (e.g.,
+<code>Corporate Intangibles Book</code>). Isolating intangibles in their own book allows you to apply unique
+rules, conventions, and reporting without impacting the accounting of your tangible fixed assets.</p></p>
+<p><h3 id="config-cat-values">4.3 Create Asset Category Values (Major &amp; Minor)</h3>
+<p>Set up your category segments to properly classify the types of intangibles. For instance:</p>
+<ul>
+<li><strong>Major Category:</strong> Intangible Assets</li>
+<li><strong>Minor Categories:</strong> IMA, IIR, and Trademark</li>
+</ul></p>
+<p><h3 id="config-categories">4.4 Create Asset Categories with GL Account Defaults</h3>
+<p>Link your major and minor categories to create full asset categories in the system. During this step, you
+will specify the default GL accounts (Cost, Accumulated Depreciation, and Depreciation Expense) for each
+specific combination.</p></p>
+<p><h3 id="config-depreciation">4.5 Add Depreciation Methods for Specific Lives</h3>
+<p>If your intangibles have unique or very specific lifespans, you must create matching depreciation methods in
+Oracle. Examples could include: <code>16 Years / 5 Months</code> or <code>0 Years / 10 Months</code>. This
+ensures Oracle knows exactly how many periods over which to spread the cost.</p></p>
+<p><h3 id="config-sla">4.6 Update SLA Account Rules (including Unplanned Depreciation)</h3>
+<p>Subledger Accounting (SLA) rules need to be updated so that the journal entries hit the correct segments
+(Department, Project, Vendor, Fund Code). Importantly, create a new Subledger Journal Entry Rule Set for
+<strong>Unplanned Depreciation</strong>. This rule set is crucial when you need to write down the remaining
+Net Book Value of an intangible asset.</p></p>
+<p><h2 id="operations">5. Day-to-Day Operations: The Intangible Asset Lifecycle</h2></p>
+<p><h3 id="op-add">5.1 Adding a New Intangible Asset</h3>
+<p>When a new intangible is acquired, navigate to the Add Asset task within your Intangibles Book. You provide
+the cost, expense account, and the &quot;In Service Date&quot; (the amortization start date). In the financial details
+section, assign the exact life (Years and Months). Oracle then calculates the amortization amounts
+automatically going forward.</p></p>
+<p><h3 id="op-write-down">5.2 Writing Down Net Book Value (Unplanned Depreciation)</h3>
+<p>If an intangible loses value or needs a sudden write-down, use the <strong>Enter Unplanned
+Depreciation</strong> feature in the Adjust Assets task. By entering the exact remaining Net Book Value
+as unplanned depreciation, Oracle expenses the remaining amount immediately. Remember to run depreciation
+afterward to reflect the update in the current period.</p></p>
+<p><h3 id="op-adjust">5.3 Adjusting Intangible Asset Life</h3>
+<p>Sometimes the life of the amortization schedule needs adjustment after being placed in service. Using the
+&quot;Change Financial Details&quot; button, update the Life in Years and Life in Months. You can choose to &quot;Amortize&quot;
+the adjustment (spreading the change over the remaining life) or let Oracle book a catch-up adjustment in
+the current period.</p></p>
+<p><h3 id="op-retire">5.4 Retiring an Intangible Asset</h3>
+<p>When an intangible expires or is sold, you use the Retire Assets task. Enter the retirement date and the cost
+being retired. Oracle automatically reverses the asset cost and accumulated amortization balances through
+Create Accounting.</p></p>
+<p><h2 id="calculation">6. How Oracle Calculates Daily Amortization</h2>
+<p>It's important to understand how Oracle approaches the math compared to a manual Excel spreadsheet. In an
+Excel sheet, you typically have explicit start and end dates. Oracle does not use an explicit end date;
+instead, it uses the total months of life.</p>
+<p>Here is how Oracle calculates the daily amortization amount:</p>
+<ol>
+<li><strong>Monthly Amortization Base:</strong> <code>Cost ÷ Total Amortization Months</code></li>
+<li><strong>Annualized Amortization Amount:</strong> <code>Monthly Base × 12</code> (Oracle annualizes it
+because there is no fixed end date).</li>
+<li><strong>Daily Amortization Amount:</strong> <code>Annual Amortization ÷ Days in Year (365 or 366)</code>
+</li>
+<li><strong>Monthly Amortization for the Period:</strong>
+<code>Daily Amortization × Number of Days in the current period</code></li>
+</ol></p>
+<p><div>
+<strong>End-to-End Formula:</strong><br><br>
+<code>Monthly Amortization = [(Cost ÷ Total Months × 12) ÷ Days in Year] × Days in Period</code>
+</div></p>
+<p><div>
+<strong>Note:</strong> Due to this daily prorate method, there may be slight period-to-period differences
+compared to a flat monthly Excel calculation. However, the total amortization over the life of the asset is
+identical.
+</div></p>
+<p><h2 id="lessons">7. Lessons Learned &amp; Tips</h2>
+<ul>
+<li><strong>SLA Rule Gotcha:</strong> When testing Unplanned Depreciation, ensure that the Accumulated
+Depreciation account properly derives all required segments (like Department, Project, and Fund Code)
+from the Depreciation Expense Account. Without this custom SLA rule, your write-downs may hit incorrect
+default accounts.</li>
+<li><strong>Custom Depreciation Methods:</strong> Don't forget that if the combination of &quot;Life in Years&quot;
+and &quot;Life in Months&quot; does not already exist, you must configure it in Oracle before you can assign it to
+an asset.</li>
+<li><strong>Testing is Crucial:</strong> Perform thorough unit testing followed by robust UAT testing. Make
+sure to test every lifecycle event (addition, write-down, life adjustment, retirement) to validate the
+accounting entries generated by Create Accounting.</li>
+</ul></p>
+<p><h2 id="conclusion">8. Conclusion</h2>
+<p>Migrating intangible asset tracking from Excel to Oracle Cloud ERP Fixed Assets transforms a manual, risky
+process into a fully automated, auditable system. By setting up a dedicated Intangible Asset Book,
+establishing clear daily amortization rules, and mapping out the full asset lifecycle, your finance team can
+ensure precise, system-controlled journal entries every month. If your organization is burdened by complex
+amortization spreadsheets, this setup provides a robust path forward.</p></p>
+<p></div></p>
+
+      </div>
+
+      
+      
+        <section class="pro-related-section" aria-labelledby="related-heading">
+          <h2 id="related-heading" class="pro-related-heading">Related Posts</h2>
+          <div class="pro-related-grid">
+            
+              <article class="pro-related-card">
+                <div class="pro-label-row">
+                  
+                    
+                    <span class="pro-label-badge is-compact" style="--label-color: #f43f5e;">
+                      <span class="pro-label-dot" aria-hidden="true"></span>
+                      Oracle ERP
+                    </span>
+                  
+                    
+                    <span class="pro-label-badge is-compact" style="--label-color: #2dd4bf;">
+                      <span class="pro-label-dot" aria-hidden="true"></span>
+                      Technical
+                    </span>
+                  
+                </div>
+                <h3 class="pro-related-title">
+                  <a href="/blog/query-gl-to-sla-to-fa/">Query : GL to SLA to FA</a>
+                </h3>
+                <p class="pro-related-date">March 16, 2026</p>
+              </article>
+            
+              <article class="pro-related-card">
+                <div class="pro-label-row">
+                  
+                    
+                    <span class="pro-label-badge is-compact" style="--label-color: #f43f5e;">
+                      <span class="pro-label-dot" aria-hidden="true"></span>
+                      Oracle ERP
+                    </span>
+                  
+                </div>
+                <h3 class="pro-related-title">
+                  <a href="/blog/making-sense-of-ledger-legal-entity-bsv/">Making Sense of Ledger, Legal Entity, BSV, and Business Unit Relationships</a>
+                </h3>
+                <p class="pro-related-date">March 13, 2026</p>
+              </article>
+            
+              <article class="pro-related-card">
+                <div class="pro-label-row">
+                  
+                    
+                    <span class="pro-label-badge is-compact" style="--label-color: #f43f5e;">
+                      <span class="pro-label-dot" aria-hidden="true"></span>
+                      Oracle ERP
+                    </span>
+                  
+                    
+                    <span class="pro-label-badge is-compact" style="--label-color: #2dd4bf;">
+                      <span class="pro-label-dot" aria-hidden="true"></span>
+                      Technical
+                    </span>
+                  
+                </div>
+                <h3 class="pro-related-title">
+                  <a href="/blog/query-gl-coa/">Query : GL - COA</a>
+                </h3>
+                <p class="pro-related-date">December 17, 2021</p>
+              </article>
+            
+          </div>
+        </section>
+      
+    </article>
+  </div>
+</div>
+
+  </main>
+
+
+  <footer>
+    
+    <p style="font-size:0.95rem;font-style:italic;">&copy; 2026 Saurabh Bhatia</p>
+  </footer>
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

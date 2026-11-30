@@ -1,24 +1,543 @@
 ---
 layout: base.njk
 title: Blog
+pageSection: blog
+permalink: /blog/
 ---
 
+<div class="blog-container">
+  <!-- Sticky Left Sidebar: switches between All Filters (list view) and Post Labels (reader view) -->
+  <aside class="sidebar-nav">
+    <div class="sidebar-header">
+      <span class="sidebar-title" id="pro-sidebar-title">Blog</span>
+    </div>
 
+    <!-- Filter Menu (shown in list view) -->
+    <nav class="sidebar-menu" id="pro-sidebar-filters" role="group" aria-label="Filter posts by label">
+      <button
+        type="button"
+        class="sidebar-link active"
+        data-label="all"
+        style="--label-color: #f59e0b;"
+        aria-pressed="true"
+      >
+        <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="8" y1="6" x2="21" y2="6"></line>
+          <line x1="8" y1="12" x2="21" y2="12"></line>
+          <line x1="8" y1="18" x2="21" y2="18"></line>
+          <line x1="3" y1="6" x2="3.01" y2="6"></line>
+          <line x1="3" y1="12" x2="3.01" y2="12"></line>
+          <line x1="3" y1="18" x2="3.01" y2="18"></line>
+        </svg>
+        <span class="sidebar-label-text">All Posts</span>
+        <span class="sidebar-count">{{ collections.blogPosts.length }}</span>
+      </button>
 
+      {% for label in collections.blogLabels %}
+        <button
+          type="button"
+          class="sidebar-link"
+          data-label="{{ label.id }}"
+          data-label-name="{{ label.name }}"
+          data-label-desc="{{ label.description }}"
+          data-label-color="{{ label.color }}"
+          style="--label-color: {{ label.color }};"
+          aria-pressed="false"
+        >
+          {% if label.id == "oracle-erp" %}
+            <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          {% elif label.id == "oracle-epm" %}
+            <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+          {% elif label.id == "technical" %}
+            <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          {% elif label.id == "leadership" %}
+            <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          {% else %}
+            <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+          {% endif %}
+          <span class="sidebar-label-text">{{ label.name }}</span>
+          <span class="sidebar-count">{{ label.count }}</span>
+        </button>
+      {% endfor %}
+    </nav>
 
+    <!-- Post-Specific Labels (shown when reading a post) -->
+    <div class="sidebar-menu" id="pro-sidebar-post-labels" hidden></div>
+  </aside>
 
-<section class="blog-section">
-  <h2 style="color:rgb(255, 153, 0)">Latest Blogspot Posts</h2>
-  <div class="blog-grid">
-    {% for post in blog %}
-      <div class="blog-card">
-        <h3 class="blog-title"><a href="{{ post.link }}" target="_blank" rel="noopener">{{ post.title }}</a></h3>
-        <p class="blog-date">{{ post.pubDate | readableDate }}</p>
-        <p class="blog-excerpt">{{ post.description | striptags | truncate(160, true, '...') }}</p>
-        <a class="blog-readmore" href="{{ post.link }}" target="_blank" rel="noopener">Read more &rarr;</a>
+  <!-- Right Column: switches between List View and In-Page Post Reader -->
+  <div class="blog-content">
+    <!-- LIST VIEW -->
+    <div id="pro-blog-list-view">
+      <div class="blog-list-topbar">
+        <div class="pro-search-wrap">
+          <svg class="pro-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="pro-blog-search"
+            class="pro-search-input"
+            type="search"
+            placeholder="Search posts..."
+            aria-label="Search blog posts"
+          />
+        </div>
       </div>
+
+      <div id="pro-active-banner" class="pro-active-banner" hidden>
+        <div class="pro-active-banner-text">
+          <strong id="pro-banner-title"></strong>
+          <span id="pro-banner-desc"></span>
+        </div>
+        <button type="button" id="pro-clear-filters" class="pro-clear-btn">Clear Filters</button>
+      </div>
+
+      <div class="blog-list" id="pro-blog-list">
+        {% for post in collections.blogPosts %}
+          {% set labelIds = [] %}
+          {% for l in post.data.labels %}
+            {% set meta = l | labelMeta %}
+            {% set labelIds = (labelIds.push(meta.id), labelIds) %}
+          {% endfor %}
+          {% set primaryMeta = (post.data.labels[0] if post.data.labels and post.data.labels.length else 'oracle-erp') | labelMeta %}
+
+          <article
+            class="blog-list-item"
+            data-slug="{{ post.fileSlug }}"
+            data-labels="{{ labelIds | join(',') }}"
+            data-search="{{ (post.data.title + ' ' + (post.data.summary or '') + ' ' + (labelIds | join(' '))) | lower }}"
+          >
+            <!-- Line 1: Title + Date -->
+            <div class="blog-item-header">
+              <h2 class="blog-item-title">
+                <a href="{{ post.url }}" data-open-post="{{ post.fileSlug }}">{{ post.data.title }}</a>
+              </h2>
+              <div class="blog-item-meta-right">
+                <time class="blog-item-date" datetime="{{ post.date | isoDate }}">{{ post.date | postDate }}</time>
+              </div>
+            </div>
+
+            <!-- Lines 2 & 3 (smaller font): Brief Description + compact labels -->
+            <div class="blog-item-brief-row">
+              {% if post.data.summary %}
+                <p class="blog-item-summary">{{ post.data.summary }}</p>
+              {% endif %}
+              <div class="blog-item-labels">
+                {% for l in post.data.labels %}
+                  {% set meta = l | labelMeta %}
+                  <button
+                    type="button"
+                    class="pro-label-badge is-compact is-clickable"
+                    data-card-label="{{ meta.id }}"
+                    style="--label-color: {{ meta.color }};"
+                    title="Filter by {{ meta.name }}"
+                  >
+                    <span class="pro-label-dot" aria-hidden="true"></span>
+                    {{ meta.name }}
+                  </button>
+                {% endfor %}
+              </div>
+            </div>
+
+            <!-- Next line: Small image on the left + first 2-3 lines of actual content on the right -->
+            <div class="blog-item-preview">
+              <a
+                href="{{ post.url }}"
+                data-open-post="{{ post.fileSlug }}"
+                class="blog-item-thumb{% if not post.data.image %} is-placeholder{% endif %}"
+                style="--thumb-color: {{ primaryMeta.color }};"
+                aria-label="Read {{ post.data.title }}"
+              >
+                {% if post.data.image %}
+                  <img src="{{ post.data.image }}" alt="{{ post.data.imageAlt or post.data.title }}" loading="lazy" />
+                {% else %}
+                  <div class="blog-thumb-fallback">
+                    <span class="blog-thumb-tag">{{ primaryMeta.name }}</span>
+                    <span class="blog-thumb-read">{{ post.templateContent | readingTime }}</span>
+                  </div>
+                {% endif %}
+              </a>
+
+              <div class="blog-item-excerpt-wrap">
+                <p class="blog-item-excerpt">{{ post.templateContent | contentExcerpt(320) }}</p>
+                <a class="blog-item-readmore" href="{{ post.url }}" data-open-post="{{ post.fileSlug }}">
+                  Read full post <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+
+      <div id="pro-empty-state" class="pro-empty-state" hidden>
+        <h3>No matching posts found</h3>
+        <p>Try clearing a label filter or adjusting your search query.</p>
+        <button type="button" id="pro-empty-reset" class="pro-clear-btn">Show all posts</button>
+      </div>
+    </div>
+
+    <!-- IN-PAGE POST READER VIEW (hidden until a post is clicked) -->
+    <article id="pro-post-reader" class="pro-post-reader" hidden>
+      <div class="pro-post-sticky-header">
+        <div class="pro-post-sticky-top">
+          <button type="button" id="pro-reader-back" class="pro-back-btn">
+            <span aria-hidden="true">&larr;</span> Back to Posts
+          </button>
+        </div>
+        <h1 id="pro-reader-title" class="pro-post-title"></h1>
+        <p id="pro-reader-summary" class="pro-post-summary"></p>
+        <div class="pro-post-meta">
+          <time id="pro-reader-date"></time>
+          <span class="pro-meta-sep" aria-hidden="true">&middot;</span>
+          <span id="pro-reader-readtime"></span>
+        </div>
+      </div>
+
+      <div id="pro-reader-body" class="pro-post-body"></div>
+
+      <div id="pro-reader-related" class="pro-related-section" hidden>
+        <h2 class="pro-related-heading">Related Posts</h2>
+        <div id="pro-reader-related-grid" class="pro-related-grid"></div>
+      </div>
+    </article>
+
+    <!-- Embedded post templates for instant in-page reading -->
+    {% for post in collections.blogPosts %}
+      {% set pLabelIds = [] %}
+      {% for l in post.data.labels %}
+        {% set meta = l | labelMeta %}
+        {% set pLabelIds = (pLabelIds.push(meta.id), pLabelIds) %}
+      {% endfor %}
+      {% set related = post.url | relatedPosts(post.data.labels, collections.blogPosts) %}
+      <template
+        id="post-tpl-{{ post.fileSlug }}"
+        data-slug="{{ post.fileSlug }}"
+        data-title="{{ post.data.title | escape }}"
+        data-summary="{{ (post.data.summary or '') | escape }}"
+        data-date="{{ post.date | postDate }}"
+        data-iso-date="{{ post.date | isoDate }}"
+        data-readtime="{{ post.templateContent | readingTime }}"
+        data-labels="{{ pLabelIds | join(',') }}"
+      >
+        <div class="tpl-body">{{ post.templateContent | safe }}</div>
+        <div class="tpl-related">
+          {% for item in related %}
+            <article class="pro-related-card">
+              <div class="pro-label-row">
+                {% for rLabelId in item.data.labels %}
+                  {% set rMeta = rLabelId | labelMeta %}
+                  <span class="pro-label-badge is-compact" style="--label-color: {{ rMeta.color }};">
+                    <span class="pro-label-dot" aria-hidden="true"></span>
+                    {{ rMeta.name }}
+                  </span>
+                {% endfor %}
+              </div>
+              <h3 class="pro-related-title">
+                <a href="{{ item.url }}" data-open-post="{{ item.fileSlug }}">{{ item.data.title }}</a>
+              </h3>
+              <p class="pro-related-date">{{ item.date | postDate }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      </template>
     {% endfor %}
   </div>
-</section>
+</div>
 
+<script>
+  (function () {
+    const sidebarFilters = document.getElementById('pro-sidebar-filters');
+    const sidebarPostLabels = document.getElementById('pro-sidebar-post-labels');
+    const filterButtons = Array.from(sidebarFilters.querySelectorAll('.sidebar-link[data-label]'));
+    const allButton = sidebarFilters.querySelector('.sidebar-link[data-label="all"]');
+    const labelButtons = filterButtons.filter(btn => btn.dataset.label !== 'all');
 
+    const listView = document.getElementById('pro-blog-list-view');
+    const postReader = document.getElementById('pro-post-reader');
+    const readerBackBtn = document.getElementById('pro-reader-back');
+    const readerTitle = document.getElementById('pro-reader-title');
+    const readerSummary = document.getElementById('pro-reader-summary');
+    const readerDate = document.getElementById('pro-reader-date');
+    const readerReadtime = document.getElementById('pro-reader-readtime');
+    const readerBody = document.getElementById('pro-reader-body');
+    const readerRelated = document.getElementById('pro-reader-related');
+    const readerRelatedGrid = document.getElementById('pro-reader-related-grid');
+
+    const items = Array.from(document.querySelectorAll('.blog-list-item'));
+    const searchInput = document.getElementById('pro-blog-search');
+    const banner = document.getElementById('pro-active-banner');
+    const bannerTitle = document.getElementById('pro-banner-title');
+    const bannerDesc = document.getElementById('pro-banner-desc');
+    const clearBtn = document.getElementById('pro-clear-filters');
+    const emptyState = document.getElementById('pro-empty-state');
+    const emptyReset = document.getElementById('pro-empty-reset');
+
+    const activeLabels = new Set();
+    let currentPostSlug = null;
+    let savedListScrollY = 0;
+
+    function syncUrl(push) {
+      const url = new URL(window.location.href);
+      if (currentPostSlug) {
+        url.searchParams.set('post', currentPostSlug);
+        url.searchParams.delete('label');
+      } else {
+        url.searchParams.delete('post');
+        if (activeLabels.size > 0) {
+          url.searchParams.set('label', Array.from(activeLabels).join(','));
+        } else {
+          url.searchParams.delete('label');
+        }
+      }
+      if (push) {
+        window.history.pushState({ post: currentPostSlug }, '', url.toString());
+      } else {
+        window.history.replaceState({ post: currentPostSlug }, '', url.toString());
+      }
+    }
+
+    function updateBanner(visibleCount) {
+      const query = (searchInput.value || '').trim();
+      if (activeLabels.size === 0 && !query) {
+        banner.hidden = true;
+        return;
+      }
+
+      banner.hidden = false;
+      if (activeLabels.size === 1 && !query) {
+        const onlyId = Array.from(activeLabels)[0];
+        const btn = labelButtons.find(b => b.dataset.label === onlyId);
+        if (btn) {
+          banner.style.setProperty('--banner-color', btn.dataset.labelColor || '#f59e0b');
+          bannerTitle.textContent = btn.dataset.labelName;
+          bannerDesc.textContent = btn.dataset.labelDesc
+            ? ' — ' + btn.dataset.labelDesc
+            : ` (${visibleCount} ${visibleCount === 1 ? 'post' : 'posts'})`;
+          return;
+        }
+      }
+
+      banner.style.setProperty('--banner-color', '#f59e0b');
+      const parts = [];
+      if (activeLabels.size > 0) {
+        const names = Array.from(activeLabels).map(id => {
+          const btn = labelButtons.find(b => b.dataset.label === id);
+          return btn ? btn.dataset.labelName : id;
+        });
+        parts.push('Filters: ' + names.join(' + '));
+      }
+      if (query) {
+        parts.push('Search: "' + query + '"');
+      }
+      bannerTitle.textContent = parts.join('  •  ');
+      bannerDesc.textContent = ` (${visibleCount} ${visibleCount === 1 ? 'post' : 'posts'})`;
+    }
+
+    function applyFilters(updateUrl = true) {
+      const query = (searchInput.value || '').trim().toLowerCase();
+      const isAll = activeLabels.size === 0;
+
+      allButton.classList.toggle('active', isAll);
+      allButton.setAttribute('aria-pressed', String(isAll));
+
+      labelButtons.forEach(btn => {
+        const selected = activeLabels.has(btn.dataset.label);
+        btn.classList.toggle('active', selected);
+        btn.setAttribute('aria-pressed', String(selected));
+      });
+
+      let visibleCount = 0;
+      items.forEach(item => {
+        const itemLabels = (item.dataset.labels || '').split(',').filter(Boolean);
+        const searchHaystack = item.dataset.search || '';
+
+        const matchesLabels = isAll || Array.from(activeLabels).every(l => itemLabels.includes(l));
+        const matchesQuery = !query || searchHaystack.includes(query);
+
+        const show = matchesLabels && matchesQuery;
+        item.hidden = !show;
+        if (show) visibleCount++;
+      });
+
+      emptyState.hidden = visibleCount > 0;
+      updateBanner(visibleCount);
+      if (updateUrl && !currentPostSlug) syncUrl(false);
+    }
+
+    function renderPostSidebarLabels(labelIds) {
+      sidebarPostLabels.innerHTML = '';
+      labelIds.forEach(id => {
+        const sourceBtn = labelButtons.find(b => b.dataset.label === id);
+        if (!sourceBtn) return;
+
+        const item = document.createElement('div');
+        item.className = 'sidebar-link active is-post-label';
+        item.style.setProperty('--label-color', sourceBtn.dataset.labelColor || '#f59e0b');
+
+        const iconClone = sourceBtn.querySelector('.sidebar-icon')?.cloneNode(true);
+        if (iconClone) item.appendChild(iconClone);
+
+        const textSpan = document.createElement('span');
+        textSpan.className = 'sidebar-label-text';
+        textSpan.textContent = sourceBtn.dataset.labelName;
+        item.appendChild(textSpan);
+
+        sidebarPostLabels.appendChild(item);
+      });
+    }
+
+    function openPost(slug, pushHistory = true) {
+      const tpl = document.getElementById('post-tpl-' + slug);
+      if (!tpl) return;
+
+      if (!currentPostSlug) {
+        savedListScrollY = window.scrollY;
+      }
+      currentPostSlug = slug;
+
+      const frag = tpl.content.cloneNode(true);
+      const bodyEl = frag.querySelector('.tpl-body');
+      const relatedEl = frag.querySelector('.tpl-related');
+
+      readerTitle.textContent = tpl.dataset.title || '';
+      readerSummary.textContent = tpl.dataset.summary || '';
+      readerSummary.hidden = !tpl.dataset.summary;
+      readerDate.textContent = tpl.dataset.date || '';
+      readerDate.setAttribute('datetime', tpl.dataset.isoDate || '');
+      readerReadtime.textContent = tpl.dataset.readtime || '';
+
+      readerBody.innerHTML = bodyEl ? bodyEl.innerHTML : '';
+
+      if (relatedEl && relatedEl.children.length > 0) {
+        readerRelatedGrid.innerHTML = relatedEl.innerHTML;
+        readerRelated.hidden = false;
+      } else {
+        readerRelatedGrid.innerHTML = '';
+        readerRelated.hidden = true;
+      }
+
+      const postLabelIds = (tpl.dataset.labels || '').split(',').filter(Boolean);
+      renderPostSidebarLabels(postLabelIds);
+
+      sidebarFilters.hidden = true;
+      sidebarPostLabels.hidden = false;
+      listView.hidden = true;
+      postReader.hidden = false;
+
+      if (pushHistory) syncUrl(true);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function closePost(pushHistory = true) {
+      currentPostSlug = null;
+      postReader.hidden = true;
+      listView.hidden = false;
+      sidebarPostLabels.hidden = true;
+      sidebarFilters.hidden = false;
+
+      if (pushHistory) syncUrl(true);
+      window.scrollTo({ top: savedListScrollY, behavior: 'instant' });
+    }
+
+    // Intercept clicks on any post link inside the list or related posts
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('[data-open-post]');
+      if (!link) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      openPost(link.dataset.openPost, true);
+    });
+
+    readerBackBtn.addEventListener('click', () => closePost(true));
+
+    allButton.addEventListener('click', () => {
+      activeLabels.clear();
+      applyFilters(true);
+    });
+
+    labelButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.label;
+        if (activeLabels.has(id)) {
+          activeLabels.delete(id);
+        } else {
+          activeLabels.add(id);
+        }
+        applyFilters(true);
+      });
+    });
+
+    document.querySelectorAll('[data-card-label]').forEach(badge => {
+      badge.addEventListener('click', (e) => {
+        e.preventDefault();
+        const id = badge.dataset.cardLabel;
+        activeLabels.clear();
+        activeLabels.add(id);
+        applyFilters(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    searchInput.addEventListener('input', () => applyFilters(true));
+
+    function resetAll() {
+      activeLabels.clear();
+      searchInput.value = '';
+      applyFilters(true);
+    }
+
+    clearBtn.addEventListener('click', resetAll);
+    emptyReset.addEventListener('click', resetAll);
+
+    // Handle browser Back / Forward buttons
+    window.addEventListener('popstate', () => {
+      const params = new URLSearchParams(window.location.search);
+      const postSlug = params.get('post');
+      if (postSlug) {
+        openPost(postSlug, false);
+      } else {
+        if (currentPostSlug) closePost(false);
+        activeLabels.clear();
+        const labelParam = params.get('label');
+        if (labelParam) {
+          labelParam.split(',').map(s => s.trim().toLowerCase()).filter(Boolean).forEach(id => {
+            if (labelButtons.some(b => b.dataset.label === id)) activeLabels.add(id);
+          });
+        }
+        applyFilters(false);
+      }
+    });
+
+    // Initial state from URL (?post=... or ?label=...)
+    const params = new URLSearchParams(window.location.search);
+    const initialPost = params.get('post');
+    const initialLabels = params.get('label');
+    if (initialLabels) {
+      initialLabels.split(',').map(s => s.trim().toLowerCase()).filter(Boolean).forEach(id => {
+        if (labelButtons.some(b => b.dataset.label === id)) activeLabels.add(id);
+      });
+    }
+    applyFilters(false);
+    if (initialPost) {
+      openPost(initialPost, false);
+    }
+  })();
+</script>

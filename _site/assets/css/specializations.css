@@ -353,11 +353,11 @@
 
 .sidebar-title {
     font-family: var(--font-heading);
-    font-size: 0.75rem;
+    font-size: 1.05rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: var(--text-muted);
+    letter-spacing: 0.12em;
+    color: var(--accent-blue);
 }
 
 .sidebar-menu {

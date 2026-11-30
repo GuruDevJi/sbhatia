@@ -47,11 +47,11 @@
 
 .sidebar-title {
     font-family: var(--font-heading);
-    font-size: 0.75rem;
+    font-size: 1.05rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: var(--text-muted);
+    letter-spacing: 0.12em;
+    color: var(--accent-gold);
 }
 
 .sidebar-menu {
@@ -103,9 +103,9 @@
 
 /* Sidebar Color Overrides for Active State */
 .sidebar-link.active[data-section="journey"] {
-    color: var(--accent-rose);
-    background: rgba(244, 63, 94, 0.1);
-    box-shadow: 0 0 20px rgba(244, 63, 94, 0.1);
+    color: var(--accent-gold);
+    background: rgba(250, 204, 21, 0.1);
+    box-shadow: 0 0 20px rgba(250, 204, 21, 0.1);
 }
 
 .sidebar-link.active[data-section="experience"] {
@@ -121,9 +121,9 @@
 }
 
 .sidebar-link.active[data-section="licenses"] {
-    color: var(--accent-amber);
-    background: rgba(245, 158, 11, 0.1);
-    box-shadow: 0 0 20px rgba(245, 158, 11, 0.1);
+    color: var(--accent-rose);
+    background: rgba(244, 63, 94, 0.1);
+    box-shadow: 0 0 20px rgba(244, 63, 94, 0.1);
 }
 
 .sidebar-link.active[data-section="volunteering"] {
@@ -180,8 +180,8 @@
 }
 
 .profile-section#journey h2 {
-    border-left-color: var(--accent-rose);
-    color: var(--accent-rose);
+    border-left-color: var(--accent-gold);
+    color: var(--accent-gold);
 }
 
 .profile-section#experience h2 {
@@ -195,8 +195,8 @@
 }
 
 .profile-section#licenses h2 {
-    border-left-color: var(--accent-amber);
-    color: var(--accent-amber);
+    border-left-color: var(--accent-rose);
+    color: var(--accent-rose);
 }
 
 .profile-section#volunteering h2 {
@@ -388,17 +388,17 @@
 }
 
 .license-item:hover {
-    border-color: var(--accent-amber);
+    border-color: var(--accent-rose);
 }
 
 .cert-issuer {
-    color: var(--accent-amber);
+    color: var(--accent-rose);
 }
 
 .skill-tag {
-    background: rgba(245, 158, 11, 0.1);
-    color: var(--accent-amber);
-    border: 1px solid rgba(245, 158, 11, 0.2);
+    background: rgba(244, 63, 94, 0.1);
+    color: var(--accent-rose);
+    border: 1px solid rgba(244, 63, 94, 0.2);
     margin-right: 0.5rem;
     border-radius: 999px;
     padding: 0.25em 0.9em;

@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Query : GL Journal Batch/Header/Lines</title>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" sizes="32x32">
+  
+  
+    <link rel="stylesheet" href="/assets/css/blog.css" />
+  
+</head>
+<body
+  class="blog"
+  
+>
+  <header>
+    
+    <div class="logo-pill">
+      <a href="/" class="brand-link">
+        <div class="brand-avatar">
+          <img src="/assets/images/sbavatarnbg.png" alt="SB">
+        </div>
+        <span class="brand-name full-name navbar-brand-text">Saurabh Bhatia</span>
+        <span class="brand-name mobile-name">SB</span>
+      </a>
+    </div>
+    
+    <nav>
+      <button class="menu-toggle" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
+        <span class="menu-icon">&#9776;</span>
+      </button>
+      <div class="dock-nav">
+          <a href="/profile/" class="dock-item" data-page="profile">
+            <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span class="dock-label">Profile</span>
+          </a>
+          <a href="/specializations/" class="dock-item" data-page="specializations">
+            <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+            </svg>
+            <span class="dock-label">Specializations</span>
+          </a>
+          <a href="/speaker-gallery/" class="dock-item" data-page="speaker-gallery">
+            <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="22"></line>
+            </svg>
+            <span class="dock-label">Speaker Gallery</span>
+          </a>
+          <a href="/labs/" class="dock-item nav-labs" data-page="labs" aria-label="Labs">
+        <svg class="dock-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" />
+          <line x1="10" y1="2" x2="14" y2="2" />
+        </svg>
+        <span class="dock-label">Labs</span>
+      </a>
+          <a href="/blog/" class="dock-item" data-page="blog">
+            <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span class="dock-label">Blog</span>
+          </a>
+          <a href="/contact/" class="dock-item" data-page="contact">
+            <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span class="dock-label">Contact</span>
+          </a>
+      </div>
+      <div id="mobile-menu" class="mobile-menu-panel" hidden>
+        <a href="/profile/" class="nav-link nav-profile">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>Profile</span>
+        </a>
+        <a href="/specializations/" class="nav-link nav-specializations">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+          </svg>
+          <span>Specializations</span>
+        </a>
+        <a href="/speaker-gallery/" class="nav-link nav-speaker">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+          </svg>
+          <span>Speaker Gallery</span>
+        </a>
+        <a href="/labs/" class="nav-link nav-labs">
+          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" />
+            <line x1="10" y1="2" x2="14" y2="2" />
+          </svg>
+          <span>Labs</span>
+        </a>
+        <a href="/blog/" class="nav-link nav-blog">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          <span>Blog</span>
+        </a>
+        <a href="/contact/" class="nav-link nav-contact">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span>Contact</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    
+<div class="blog-container">
+  <!-- Sticky Left Sidebar: shows only the labels that apply to this post -->
+  <aside class="sidebar-nav">
+    <div class="sidebar-header">
+      <span class="sidebar-title">Blog</span>
+    </div>
+    <div class="sidebar-menu" aria-label="Post labels">
+      
+        
+        <div
+          class="sidebar-link active is-post-label"
+          style="--label-color: #f43f5e;"
+        >
+          
+            <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          
+          <span class="sidebar-label-text">Oracle ERP</span>
+        </div>
+      
+        
+        <div
+          class="sidebar-link active is-post-label"
+          style="--label-color: #2dd4bf;"
+        >
+          
+            <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          
+          <span class="sidebar-label-text">Technical</span>
+        </div>
+      
+    </div>
+  </aside>
+
+  <!-- Main Post Content -->
+  <div class="blog-content">
+    <article class="pro-post-reader">
+      <div class="pro-post-sticky-header">
+        <div class="pro-post-sticky-top">
+          <a class="pro-back-btn" href="/blog/">
+            <span aria-hidden="true">&larr;</span> Back to Posts
+          </a>
+        </div>
+        <h1 class="pro-post-title">Query : GL Journal Batch/Header/Lines</h1>
+        
+          <p class="pro-post-summary">Oracle Fusion Cloud ERP SQL query reference for GL Journal Batch/Header/Lines.</p>
+        
+        <div class="pro-post-meta">
+          <time datetime="2020-03-31">March 31, 2020</time>
+          <span class="pro-meta-sep" aria-hidden="true">&middot;</span>
+          <span>1 min read</span>
+          
+        </div>
+      </div>
+
+      <div class="pro-post-body">
+        <pre><code class="language-sql">SELECT
+       --BATCH
+       batch.je_batch_id,
+	   batch.name &quot;Batch Name&quot;,
+	   batch.status &quot;Batch Status&quot;,
+	   glk2.meaning &quot;Batch Status Meaning&quot;,
+	   batch.description &quot;Batch Description&quot;,
+	   batch.creation_date &quot;Batch Creation Date&quot;,
+	   batch.created_by &quot;Batch Created By&quot;,
+	   batch.last_update_date &quot;Batch Last Update Date&quot;,
+	   batch.last_updated_by &quot;Batch Last Updated by&quot;,
+	   batch.posted_date &quot;Batch Posted Date&quot;,
+	   batch.approver_employee_id,
+	   ppnf.first_name||' '||ppnf.last_name &quot;Approver Name&quot;,
+	   batch.approval_status_code &quot;Batch Approval Status Code&quot;,
+	   glk.meaning &quot;Approval Status Meaning&quot;,
+	   batch.parent_je_batch_id,
+
+	   --HEADER
+       hdr.je_header_id,
+	   hdr.name &quot;Header Name&quot;,
+       hdr.description &quot;Header Description&quot;,
+       src.user_je_source_name,
+       cat.user_je_category_name,
+	   hdr.accrual_rev_change_sign_flag,
+       hdr.date_created,
+       hdr.default_effective_date,
+       hdr.status,
+       hdr.currency_code,
+       hdr.external_reference &quot;External Reference&quot;,
+       hdr.accrual_rev_flag,
+       hdr.accrual_rev_period_name,
+	   hdr.reversed_je_header_id,
+
+	   --LINE
+       line.je_line_num,
+       line.description &quot;Line Description&quot;,
+       line.entered_dr,
+       line.entered_cr,
+       line.accounted_dr,
+       line.accounted_cr,
+       line.currency_conversion_rate,
+       line.currency_conversion_type,
+       line.currency_conversion_date,
+       gcc.segment1,
+       gcc.segment2,
+       gcc.segment3,
+       gcc.segment4,
+       gcc.segment5,
+       gcc.segment6,
+       gcc.segment7,
+       gcc.segment8,
+       gcc.segment9,
+       gcc.segment10,
+       ledger.name ledgername,
+       gp.period_name
+
+  FROM gl_je_headers       hdr,
+       gl_je_lines         line,
+       gl_code_combinations gcc,
+       gl_ledgers          ledger,
+       gl_je_sources       src,
+       gl_je_categories    cat,
+       gl_je_batches       batch,
+       gl_periods          gp,
+       gl_lookups          glk,
+	   gl_lookups          glk2,
+	   per_person_names_f    ppnf
+
+ WHERE 1 = 1
+   AND hdr.je_header_id = line.je_header_id
+   AND line.code_combination_id = gcc.code_combination_id
+   AND hdr.ledger_id = ledger.ledger_id
+   AND line.ledger_id = ledger.ledger_id
+   AND hdr.je_source = src.je_source_name
+   AND hdr.je_category = cat.je_category_name
+   AND hdr.je_batch_id = batch.je_batch_id
+   AND hdr.period_name = gp.period_name
+   AND ledger.period_set_name = gp.period_set_name
+   AND batch.approval_status_code = glk.lookup_code
+   AND glk.lookup_type = 'JE_BATCH_APPROVAL_STATUS'
+   AND batch.status = glk2.lookup_code
+   AND glk2.lookup_type = 'MJE_BATCH_STATUS'
+   AND GP.period_name like '%21'
+   AND batch.approver_employee_id = ppnf.person_id
+
+----------------------------------------------------
+
+select xl.*
+
+from
+
+xla_ae_headers xh,
+
+xla_ae_lines xl
+
+where xh.ae_header_id = xl.ae_header_id
+</code></pre>
+
+      </div>
+
+      
+      
+        <section class="pro-related-section" aria-labelledby="related-heading">
+          <h2 id="related-heading" class="pro-related-heading">Related Posts</h2>
+          <div class="pro-related-grid">
+            
+              <article class="pro-related-card">
+                <div class="pro-label-row">
+                  
+                    
+                    <span class="pro-label-badge is-compact" style="--label-color: #f43f5e;">
+                      <span class="pro-label-dot" aria-hidden="true"></span>
+                      Oracle ERP
+                    </span>
+                  
+                    
+                    <span class="pro-label-badge is-compact" style="--label-color: #2dd4bf;">
+                      <span class="pro-label-dot" aria-hidden="true"></span>
+                      Technical
+                    </span>
+                  
+                </div>
+                <h3 class="pro-related-title">
+                  <a href="/blog/query-gl-to-sla-to-fa/">Query : GL to SLA to FA</a>
+                </h3>
+                <p class="pro-related-date">March 16, 2026</p>
+              </article>
+            
+              <article class="pro-related-card">
+                <div class="pro-label-row">
+                  
+                    
+                    <span class="pro-label-badge is-compact" style="--label-color: #f43f5e;">
+                      <span class="pro-label-dot" aria-hidden="true"></span>
+                      Oracle ERP
+                    </span>
+                  
+                    
+                    <span class="pro-label-badge is-compact" style="--label-color: #2dd4bf;">
+                      <span class="pro-label-dot" aria-hidden="true"></span>
+                      Technical
+                    </span>
+                  
+                </div>
+                <h3 class="pro-related-title">
+                  <a href="/blog/query-gl-coa/">Query : GL - COA</a>
+                </h3>
+                <p class="pro-related-date">December 17, 2021</p>
+              </article>
+            
+              <article class="pro-related-card">
+                <div class="pro-label-row">
+                  
+                    
+                    <span class="pro-label-badge is-compact" style="--label-color: #f43f5e;">
+                      <span class="pro-label-dot" aria-hidden="true"></span>
+                      Oracle ERP
+                    </span>
+                  
+                    
+                    <span class="pro-label-badge is-compact" style="--label-color: #2dd4bf;">
+                      <span class="pro-label-dot" aria-hidden="true"></span>
+                      Technical
+                    </span>
+                  
+                </div>
+                <h3 class="pro-related-title">
+                  <a href="/blog/query-gl-legal-entity-business-unit/">Query : GL - Legal Entity | Business Unit | Ledger</a>
+                </h3>
+                <p class="pro-related-date">August 4, 2021</p>
+              </article>
+            
+          </div>
+        </section>
+      
+    </article>
+  </div>
+</div>
+
+  </main>
+
+
+  <footer>
+    
+    <p style="font-size:0.95rem;font-style:italic;">&copy; 2026 Saurabh Bhatia</p>
+  </footer>
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>
