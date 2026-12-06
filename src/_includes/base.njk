@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{{ title }}</title>
+  <title>{% if title == "Home" %}{{ var.siteTitle }}{% else %}{{ title }} | {{ var.siteTitle }}{% endif %}</title>
+  <meta name="description" content="{{ summary or description or 'Saurabh Bhatia — Engineer, enterprise financial systems architect, Oracle Cloud ERP & EPM leader, and technology innovator.' }}" />
   <link rel="stylesheet" href="/assets/css/main.css" />
 
   <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" sizes="32x32">
@@ -16,6 +17,8 @@
     <link rel="stylesheet" href="/assets/css/specializations.css" />
   {% elif title == "Speaker Gallery" %}
     <link rel="stylesheet" href="/assets/css/speaker-gallery.css" />
+  {% elif title == "Contact" %}
+    <link rel="stylesheet" href="/assets/css/contact.css" />
   {% elif title == "Labs" %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

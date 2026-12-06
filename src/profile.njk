@@ -39,7 +39,7 @@ title: Profile
   </aside>
 
   <!-- Main Content -->
-  <main class="profile-content">
+  <div class="profile-content">
 
     <!-- My Journey (map + summary) -->
     <section id="journey" class="profile-section">
@@ -128,6 +128,8 @@ title: Profile
           });
 
 
+          const journeyList = document.getElementById('journey-list');
+
           // Add company markers (red)
           for (const c of companies) {
             if (c.lat && c.lon) {
@@ -140,9 +142,11 @@ title: Profile
               }
             }
             // Fallback: add to list if coordinates missing
-            const li = document.createElement('li');
-            li.textContent = c.company + ' — ' + (c.location || 'Unknown');
-            document.getElementById('journey-list').appendChild(li);
+            if (journeyList) {
+              const li = document.createElement('li');
+              li.textContent = c.company + ' — ' + (c.location || 'Unknown');
+              journeyList.appendChild(li);
+            }
           }
 
           // Add school markers (blue)
@@ -157,9 +161,11 @@ title: Profile
               }
             }
             // Fallback: add to list if coordinates missing
-            const li = document.createElement('li');
-            li.textContent = s.name + ' — ' + (s.location || 'Unknown');
-            document.getElementById('journey-list').appendChild(li);
+            if (journeyList) {
+              const li = document.createElement('li');
+              li.textContent = s.name + ' — ' + (s.location || 'Unknown');
+              journeyList.appendChild(li);
+            }
           }
         })();
       </script>
@@ -301,6 +307,7 @@ title: Profile
         </div>
         {% endfor %}
         <hr class="company-divider teal-divider" />
+      </div>
     </section>
 
     <!-- Education Section -->
@@ -389,7 +396,7 @@ title: Profile
         {% endfor %}
       </div>
     </section>
-  </main>
+  </div>
 </div>
 
 

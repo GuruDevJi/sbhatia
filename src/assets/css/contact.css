@@ -35,11 +35,16 @@
   padding: 0.75rem 1rem;
   border-radius: 4px;
   border: 1px solid #444;
-  /*background: #18181b;*/
+  background: rgba(24, 24, 27, 0.85);
   color: #e5e7eb;
   font-size: 1rem;
   width: 100%;
   box-sizing: border-box;
+}
+.form-group input:focus-visible,
+.form-group textarea:focus-visible {
+  outline: 2px solid #8b5cf6;
+  border-color: #8b5cf6;
 }
 .form-group label {
   color: #8b5cf6;
@@ -70,7 +75,7 @@
     background-size: cover;*/
   }
 }
-@media (min-width: 900px) {
+@media (min-width: 901px) {
   .contact-container {
     flex-direction: row !important;
   }

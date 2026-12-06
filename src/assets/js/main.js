@@ -212,7 +212,13 @@ function setupMatrixBackground() {
   let lastTime = 0;
   let animFrameId = null;
 
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   function draw(time) {
+    if (document.hidden) {
+      animFrameId = null;
+      return;
+    }
     if (!time) time = performance.now();
     if (!lastTime) lastTime = time;
     // Delta-time factor normalized to 60fps (16.67ms = 1.0)
@@ -285,18 +291,35 @@ function setupMatrixBackground() {
     animFrameId = requestAnimationFrame(draw);
   }
 
+  let circuitResizeTimer;
   function resize() {
-    const newWidth = window.innerWidth;
-    if (newWidth !== width) {
-      width = newWidth;
-      buildCircuit();
-    }
+    clearTimeout(circuitResizeTimer);
+    circuitResizeTimer = setTimeout(() => {
+      const newWidth = window.innerWidth;
+      if (newWidth !== width) {
+        width = newWidth;
+        buildCircuit();
+        if (prefersReducedMotion) {
+          ctx.drawImage(staticCanvas, 0, 0);
+        }
+      }
+    }, 150);
   }
 
   window.addEventListener('resize', resize);
   buildCircuit();
-  if (animFrameId) cancelAnimationFrame(animFrameId);
-  animFrameId = requestAnimationFrame(draw);
+  if (prefersReducedMotion) {
+    ctx.drawImage(staticCanvas, 0, 0);
+  } else {
+    if (animFrameId) cancelAnimationFrame(animFrameId);
+    animFrameId = requestAnimationFrame(draw);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !animFrameId) {
+        lastTime = 0;
+        animFrameId = requestAnimationFrame(draw);
+      }
+    });
+  }
 }
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -310,13 +333,11 @@ function setupTabs() {
 
   window.openTab = function (evt, tabName) {
     var i, tabContent, tabLinks;
-    console.log('openTab called for:', tabName);
     // Get all elements with class="tab-panel" and hide them
     tabContent = document.getElementsByClassName("tab-panel");
     for (i = 0; i < tabContent.length; i++) {
       tabContent[i].style.display = "none";
       tabContent[i].classList.remove("active");
-      console.log('Hiding panel:', tabContent[i].id);
     }
     // Get all elements with class="tab-btn" and remove the class "active"
     tabLinks = document.getElementsByClassName("tab-btn");
@@ -328,13 +349,10 @@ function setupTabs() {
     const selectedTab = document.getElementById(tabName);
     if (selectedTab) {
       selectedTab.style.display = "block";
-      console.log('Showing panel:', tabName);
       // Small delay to allow display:block to apply before adding opacity class for fade effect
       setTimeout(() => {
         selectedTab.classList.add("active");
       }, 10);
-    } else {
-      console.warn('Panel not found:', tabName);
     }
     if (evt && evt.currentTarget) {
       evt.currentTarget.className += " active";
@@ -349,55 +367,7 @@ if (document.readyState === 'loading') {
 } else {
   setupTabs();
 }
-// Speaker Gallery mobile orientation fix
-const presentationPosts = document.querySelectorAll('.presentation-post');
-presentationPosts.forEach(post => {
-  let originalFlex = 'row';
-  if (post.getAttribute('style')) {
-    const style = post.getAttribute('style');
-    const match = style.match(/flex-direction:\s*(row-reverse|row)/);
-    if (match) {
-      originalFlex = match[1];
-    }
-  }
-  post.dataset.originalFlex = originalFlex;
-});
-
-function updateSpeakerGalleryOrientation() {
-  if (window.innerWidth < 900) {
-    presentationPosts.forEach(post => {
-      post.style.flexDirection = 'column';
-      post.style.alignItems = 'flex-start';
-      post.style.justifyContent = 'flex-start';
-      post.style.gap = '1.5rem';
-      // Center image in mobile view
-      const img = post.querySelector('img');
-      if (img) {
-        img.style.display = 'block';
-        img.style.marginLeft = 'auto';
-        img.style.marginRight = 'auto';
-      }
-    });
-  } else {
-    presentationPosts.forEach(post => {
-      post.style.flexDirection = post.dataset.originalFlex || 'row';
-      post.style.alignItems = '';
-      post.style.justifyContent = '';
-      post.style.gap = '';
-      // Restore image margin for desktop
-      const img = post.querySelector('img');
-      if (img) {
-        img.style.display = '';
-        img.style.marginLeft = '';
-        img.style.marginRight = '';
-      }
-    });
-  }
-}
-window.addEventListener('resize', updateSpeakerGalleryOrientation);
-updateSpeakerGalleryOrientation();
 document.addEventListener("DOMContentLoaded", () => {
-  console.log("Personal site loaded");
 
   // Dock Navigation & Mobile Menu Active State
   const dockItems = document.querySelectorAll('.dock-item');
@@ -424,62 +394,68 @@ document.addEventListener("DOMContentLoaded", () => {
   setActive(dockItems);
   setActive(mobileLinks);
 
-  // Sticky sidebar scroll highlighting
-  const sidebarLinks = document.querySelectorAll(".sidebar-link");
+  // Sticky sidebar scroll highlighting (Profile & Specializations only)
+  const sidebarLinks = document.querySelectorAll(".sidebar-link[data-section]");
   const sections = document.querySelectorAll(".profile-section, .specializations-section");
 
-  function updateActiveLink() {
-    // Get scroll position
-    let scrollPosition = window.scrollY + 150;
+  if (sidebarLinks.length > 0 && sections.length > 0) {
+    let scrollTicking = false;
 
-    // Remove active class from all links
-    sidebarLinks.forEach(link => link.classList.remove("active"));
+    function updateActiveLink() {
+      scrollTicking = false;
+      // Get scroll position
+      let scrollPosition = window.scrollY + 150;
 
-    // Find which section is currently in view
-    for (let section of sections) {
-      const sectionTop = section.offsetTop;
-      const sectionBottom = sectionTop + section.offsetHeight;
+      // Remove active class from all section links
+      sidebarLinks.forEach(link => link.classList.remove("active"));
 
-      if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
-        // Find the corresponding link and activate it
-        const sectionId = section.id;
-        const activeLink = document.querySelector(`.sidebar-link[data-section="${sectionId}"]`);
-        if (activeLink) {
-          activeLink.classList.add("active");
+      // Find which section is currently in view
+      for (let section of sections) {
+        const sectionTop = section.offsetTop;
+        const sectionBottom = sectionTop + section.offsetHeight;
+
+        if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+          const sectionId = section.id;
+          const activeLink = document.querySelector(`.sidebar-link[data-section="${sectionId}"]`);
+          if (activeLink) {
+            activeLink.classList.add("active");
+          }
+          break;
         }
-        break;
       }
     }
+
+    // Handle sidebar link clicks
+    sidebarLinks.forEach(link => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        const sectionId = link.getAttribute("data-section");
+        const section = document.getElementById(sectionId);
+        if (section) {
+          section.scrollIntoView({ behavior: "smooth" });
+          setTimeout(updateActiveLink, 100);
+        }
+      });
+    });
+
+    // Update active link on scroll (throttled via requestAnimationFrame)
+    window.addEventListener("scroll", () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(updateActiveLink);
+      }
+    }, { passive: true });
+
+    // Initial check on page load
+    updateActiveLink();
   }
 
-  // Handle sidebar link clicks
-  sidebarLinks.forEach(link => {
-    link.addEventListener("click", (e) => {
-      e.preventDefault();
-      const sectionId = link.getAttribute("data-section");
-      const section = document.getElementById(sectionId);
-      if (section) {
-        // Smooth scroll to section
-        section.scrollIntoView({ behavior: "smooth" });
-        // Update active link after a brief delay
-        setTimeout(updateActiveLink, 100);
-      }
-    });
-  });
-
-  // Update active link on scroll
-  window.addEventListener("scroll", updateActiveLink);
-
-  // Initial check on page load
-  updateActiveLink();
-
-  // Detailed Drawer Logic (Row Expansion)
-  const projectGrid = document.getElementById('projects-grid');
+  // Detailed Drawer Logic (Labs Row Expansion)
   const detailsDrawer = document.getElementById('details-drawer');
   const drawerContent = document.getElementById('drawer-content');
   const drawerCloseBtn = document.querySelector('.drawer-close');
-  const projectCards = Array.from(document.querySelectorAll('.project-card'));
-  const toggles = document.querySelectorAll('.project-toggle');
+  const labsGrid = document.getElementById('labs-grid');
+  const projectCards = labsGrid ? Array.from(labsGrid.querySelectorAll('.project-card')) : [];
 
   let currentActiveCard = null;
 
@@ -865,6 +841,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
 let currentDisplayedQuote = '';
 
+function renderQuoteSafe(quoteTextEl, text, credit) {
+  quoteTextEl.textContent = '';
+  quoteTextEl.appendChild(document.createTextNode('“' + text + '”'));
+  const creditSpan = document.createElement('span');
+  creditSpan.className = 'quote-credit';
+  creditSpan.appendChild(document.createTextNode(' — '));
+  const authorSpan = document.createElement('span');
+  authorSpan.textContent = credit;
+  creditSpan.appendChild(authorSpan);
+  quoteTextEl.appendChild(creditSpan);
+  quoteTextEl.classList.add('loaded');
+}
+
 function showQuote(quote) {
   const quoteText = document.getElementById('quote-text');
   if (!quoteText) return;
@@ -875,9 +864,7 @@ function showQuote(quote) {
   if (!quoteToDisplay && !currentDisplayedQuote) {
     const fallbackQuote = "Leadership is not about being in charge. It is about taking care of those in your charge.";
     const fallbackAuthor = "Simon Sinek";
-    quoteText.innerHTML = '“' + fallbackQuote + '”' +
-      '<span class="quote-credit"> — <span>' + fallbackAuthor + '</span></span>';
-    quoteText.classList.add('loaded');
+    renderQuoteSafe(quoteText, fallbackQuote, fallbackAuthor);
     currentDisplayedQuote = fallbackQuote;
     return;
   }
@@ -886,9 +873,7 @@ function showQuote(quote) {
   if (quoteToDisplay === currentDisplayedQuote) return;
 
   if (quoteToDisplay) {
-    quoteText.innerHTML = '“' + quoteToDisplay + '”' +
-      '<span class="quote-credit"> — <span>JQDb.org</span></span>';
-    quoteText.classList.add('loaded');
+    renderQuoteSafe(quoteText, quoteToDisplay, 'JQDb.org');
     currentDisplayedQuote = quoteToDisplay;
   }
 }

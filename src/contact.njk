@@ -2,7 +2,6 @@
 layout: base.njk
 title: Contact
 ---
-<link rel="stylesheet" href="/assets/css/contact.css">
 <!-- Contact color bar -->
 
 <!-- Neural network particle background -->
@@ -67,15 +66,15 @@ title: Contact
 
     function draw() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const maxDistSq = 180 * 180;
       // Draw connections
+      ctx.strokeStyle = 'rgba(139, 92, 246, 0.18)'; // purple, faint
+      ctx.lineWidth = 1;
       for (let i = 0; i < N; i++) {
         for (let j = i + 1; j < N; j++) {
           const dx = nodes[i].x - nodes[j].x;
           const dy = nodes[i].y - nodes[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 180) {
-            ctx.strokeStyle = 'rgba(139, 92, 246, 0.18)'; // purple, faint
-            ctx.lineWidth = 1;
+          if (dx * dx + dy * dy < maxDistSq) {
             ctx.beginPath();
             ctx.moveTo(nodes[i].x, nodes[i].y);
             ctx.lineTo(nodes[j].x, nodes[j].y);
@@ -84,14 +83,14 @@ title: Contact
         }
       }
       // Draw nodes
+      ctx.fillStyle = '#8b5cf6'; // purple
+      ctx.globalAlpha = 0.7;
       for (let i = 0; i < N; i++) {
         ctx.beginPath();
         ctx.arc(nodes[i].x, nodes[i].y, 4, 0, 2 * Math.PI);
-        ctx.fillStyle = '#8b5cf6'; // purple
-        ctx.globalAlpha = 0.7;
         ctx.fill();
-        ctx.globalAlpha = 1.0;
       }
+      ctx.globalAlpha = 1.0;
     }
 
     function update() {
@@ -103,16 +102,34 @@ title: Contact
       }
     }
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let rafId = null;
+
     function animate() {
+      if (document.hidden) {
+        rafId = null;
+        return;
+      }
       update();
       draw();
-      requestAnimationFrame(animate);
+      rafId = requestAnimationFrame(animate);
     }
-    animate();
+
+    if (prefersReducedMotion) {
+      draw();
+    } else {
+      animate();
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !rafId) {
+          animate();
+        }
+      });
+    }
 
     window.addEventListener('resize', () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
+      if (prefersReducedMotion) draw();
     });
   }
   document.addEventListener('DOMContentLoaded', nnParticles);
