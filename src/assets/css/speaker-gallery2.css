@@ -1,0 +1,972 @@
+/* ==========================================================================
+   Speaker Gallery 2: a walk-through virtual conference hall.
+   Each talk is its own hall: rows of seated audience in front of a stage
+   screen. Scrolling walks the visitor down the aisle and through the
+   screen into the next hall. Built with CSS 3D transforms
+   (see /assets/js/speaker-gallery2.js), no libraries.
+   ========================================================================== */
+
+.vr {
+  --hdr: 64px;
+  --panel-w: 0px;
+  --shift: 0px;
+  --vy: 71%;
+  --accent: #ec4899;
+  position: relative;
+  width: var(--vw, 100vw);
+  left: 50%;
+  margin-left: calc(var(--vw, 100vw) / -2);
+  color: #e5e7eb;
+}
+
+/* ---------- No-JS / no-3D fallback: a plain list of cards ---------- */
+.vr:not(.is-ready) .vr-scene,
+.vr:not(.is-ready) .vr-vignette,
+.vr:not(.is-ready) .vr-hud,
+.vr:not(.is-ready) .vr-more { display: none; }
+
+.vr:not(.is-ready) .vr-panel {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1.25rem;
+  display: grid;
+  gap: 2rem;
+}
+
+.vr:not(.is-ready) .vr-talk {
+  border-radius: 12px;
+  padding: 1.5rem;
+  background: rgba(23, 33, 51, 0.55);
+  box-shadow: 0 0 24px 4px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.vr:not(.is-ready) .vr-talk-img {
+  display: block;
+  max-width: 480px;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+/* ---------- Talk content (shared by panel and fallback) ---------- */
+.vr-talk { --accent: #ec4899; }
+
+.vr-eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+}
+
+.vr-hallno {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  margin-right: 0.35rem;
+  border-radius: 99px;
+  background: var(--accent);
+  color: #0b0f1a;
+  font-weight: 700;
+}
+
+.vr-code {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.vr-title {
+  margin: 0 0 0.85rem;
+  font-size: 1.3rem;
+  line-height: 1.3;
+  color: #fff;
+}
+
+.vr-meta {
+  list-style: none;
+  margin: 0 0 0.85rem;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.92rem;
+}
+
+.vr-meta span {
+  display: inline-block;
+  min-width: 4.2rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.vr-partner { color: #f59e0b; }
+.vr-date { color: #a78bfa; }
+.vr-loc { color: #2dd4bf; }
+
+.vr-body p {
+  margin: 0 0 0.7rem;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #e5e7eb;
+}
+
+.vr-bullets {
+  margin: 0 0 0.7rem;
+  padding-left: 1.2em;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.vr-bullets li { margin-bottom: 0.3rem; }
+.vr-bullets li::marker { color: var(--accent); }
+
+.vr-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.4rem 0 0;
+}
+
+.vr-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 99px;
+  border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.88rem;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.vr-links a:hover,
+.vr-links a:focus-visible {
+  background: color-mix(in srgb, var(--accent) 38%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* ==========================================================================
+   Immersive mode
+   ========================================================================== */
+.vr.is-ready .vr-track {
+  position: relative;
+  /* height is set by JS: one "step" of scrolling per talk */
+}
+
+.vr-snap {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  scroll-snap-align: start;
+  pointer-events: none;
+}
+
+.vr.is-ready .vr-viewport {
+  position: sticky;
+  top: var(--hdr);
+  height: calc(100vh - var(--hdr));
+  height: calc(100dvh - var(--hdr));
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 35%, #1a1030 0%, #07060d 60%, #030306 100%);
+  touch-action: pan-y;
+}
+
+.vr-scene {
+  position: absolute;
+  inset: 0;
+  perspective: var(--persp, 900px);
+  perspective-origin: calc(50% + var(--shift)) var(--vy, 50%);
+  overflow: hidden;
+}
+
+.vr-world {
+  position: absolute;
+  left: calc(50% + var(--shift));
+  top: var(--vy, 50%);
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.vr-world > div,
+.vr-world .g3d > div {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  box-sizing: border-box;
+  backface-visibility: visible;
+}
+
+.vr-world .g3d { transform-style: preserve-3d; width: 0; height: 0; }
+
+/* ---------- Architecture ---------- */
+.vr-floor {
+  background:
+    /* aisle runner */
+    linear-gradient(90deg,
+      transparent calc(50% - 118px),
+      color-mix(in srgb, var(--accent) 55%, #000) calc(50% - 118px),
+      color-mix(in srgb, var(--accent) 55%, #000) calc(50% - 112px),
+      #1d0b18 calc(50% - 112px),
+      #1d0b18 calc(50% + 112px),
+      color-mix(in srgb, var(--accent) 55%, #000) calc(50% + 112px),
+      color-mix(in srgb, var(--accent) 55%, #000) calc(50% + 118px),
+      transparent calc(50% + 118px)),
+    /* carpet pattern */
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.018) 0 6px, transparent 6px 24px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,0.018) 0 6px, transparent 6px 24px),
+    linear-gradient(180deg, #120c1c, #0c0913);
+}
+
+.vr-aisle-lights {
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--accent) 80%, #fff) 0 3px, color-mix(in srgb, var(--accent) 40%, transparent) 4px, transparent 9px) 0 0 / 100% 90px repeat-y;
+}
+
+.vr-floor-glow {
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--accent) 35%, transparent) 0%, transparent 65%);
+}
+
+.vr-wall {
+  background:
+    /* acoustic panels */
+    repeating-linear-gradient(90deg,
+      rgba(0,0,0,0.55) 0 4px,
+      transparent 4px 250px),
+    linear-gradient(180deg, transparent 0 62%, rgba(0,0,0,0.45) 62% 63%, transparent 63%),
+    repeating-linear-gradient(180deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 14px),
+    linear-gradient(180deg, #17101f 0%, #120c18 60%, #0d0911 100%);
+}
+
+.vr-wall-strip {
+  background: color-mix(in srgb, var(--accent) 80%, #fff);
+  box-shadow: 0 0 30px 6px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.vr-sconce {
+  border-radius: 40% 40% 50% 50%;
+  background: radial-gradient(ellipse at 50% 30%, #fff6e8 0%, #ffd9a0 25%, rgba(255, 180, 100, 0.25) 55%, transparent 72%);
+}
+
+.vr-ceiling {
+  background:
+    radial-gradient(circle, rgba(255, 236, 210, 0.9) 0 4px, rgba(255, 210, 160, 0.15) 6px, transparent 14px) 0 0 / 300px 260px,
+    linear-gradient(90deg, #07060b, #0d0a14 50%, #07060b);
+}
+
+/* ---------- Stage ---------- */
+.vr-stage-top {
+  background: linear-gradient(180deg, #2a2030, #1a1320);
+}
+
+.vr-curtain {
+  background:
+    repeating-linear-gradient(90deg,
+      rgba(0,0,0,0.5) 0,
+      rgba(255,255,255,0.05) 22px,
+      rgba(0,0,0,0.45) 44px,
+      rgba(0,0,0,0.6) 60px),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 38%, #2a0614), #12030a);
+}
+
+.vr-valance {
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.4) 0, rgba(255,255,255,0.04) 30px, rgba(0,0,0,0.4) 60px),
+    linear-gradient(180deg, #12030a, color-mix(in srgb, var(--accent) 30%, #1c0510));
+}
+
+.vr-marquee {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  font-family: var(--font-heading, system-ui), system-ui, sans-serif;
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  text-shadow:
+    0 0 6px #fff,
+    0 0 18px var(--accent),
+    0 0 42px var(--accent);
+}
+
+.vr-marquee em {
+  font-style: normal;
+  color: var(--accent);
+  text-shadow: 0 0 14px var(--accent);
+}
+
+.vr-screen {
+  overflow: hidden;
+  border-radius: 6px;
+  background: #000;
+  border: 6px solid #0d0d12;
+  box-shadow: 0 0 50px 6px color-mix(in srgb, var(--accent) 38%, transparent);
+}
+
+.vr-screen-bg {
+  position: absolute;
+  inset: -40px;
+  background-size: cover;
+  background-position: center;
+}
+
+.vr-screen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;   /* fill the screen, keep the photo's proportions (edges may be cropped) */
+  border-radius: 0;
+}
+
+.vr-screen::after {
+  /* subtle projector sheen */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255,255,255,0.08), transparent 40%);
+  pointer-events: none;
+}
+
+/* ---------- Audience ---------- */
+.vr-row {
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.vr-seat {
+  position: relative;
+  flex: 0 0 88px;
+  height: 100%;
+}
+
+/* chair back (painted over the lower half of the person) */
+.vr-seat::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 18px;
+  height: 126px;
+  border-radius: 16px 16px 6px 6px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.09) 0 3px, transparent 3px),
+    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.08), transparent 60%),
+    linear-gradient(180deg, #3a1226, #1c0912 80%);
+  box-shadow: inset 0 -10px 14px rgba(0,0,0,0.5);
+}
+
+/* chair legs */
+.vr-seat::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 0;
+  height: 22px;
+  border-left: 6px solid #0b0709;
+  border-right: 6px solid #0b0709;
+}
+
+/* person: shoulders + head */
+.vr-p {
+  position: absolute;
+  left: 50%;
+  bottom: 104px;
+  width: var(--sw, 62px);
+  height: 74px;
+  margin-left: calc(var(--sw, 62px) / -2 + var(--dx, 0px));
+  border-radius: 30px 30px 10px 10px;
+  background: linear-gradient(180deg, var(--c, #23232c), #0c0c10);
+  transform-origin: 50% 100%;
+  transform: rotate(var(--tilt, 0deg));
+}
+
+.vr-p::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -36px;
+  width: var(--hs, 36px);
+  height: calc(var(--hs, 36px) * 1.15);
+  margin-left: calc(var(--hs, 36px) / -2);
+  border-radius: 48% 48% 44% 44%;
+  background: radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--h, #1b1410) 75%, #fff), var(--h, #1b1410) 55%);
+  box-shadow: 0 -2px 7px -2px color-mix(in srgb, var(--accent) 60%, rgba(255,220,240,0.6));
+}
+
+.vr-p.long::before {
+  border-radius: 50% 50% 30% 30%;
+  height: calc(var(--hs, 36px) * 1.45);
+  width: calc(var(--hs, 36px) * 1.12);
+  margin-left: calc(var(--hs, 36px) * -0.56);
+}
+
+.vr-p.bun::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -46px;
+  width: 18px;
+  height: 16px;
+  margin-left: -9px;
+  border-radius: 50%;
+  background: var(--h, #1b1410);
+}
+
+/* ---------- Overlays ---------- */
+.vr-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at calc(50% + var(--shift)) var(--vy, 50%), transparent 45%, rgba(0,0,0,0.55) 100%),
+    linear-gradient(180deg, rgba(0,0,0,0.35), transparent 18%, transparent 80%, rgba(0,0,0,0.45));
+}
+
+.vr-hud { position: absolute; inset: 0; pointer-events: none; }
+.vr-hud > * { pointer-events: auto; }
+
+.vr-hint {
+  position: absolute;
+  left: calc(50% + var(--shift));
+  bottom: 104px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0.55rem 1.1rem;
+  border-radius: 99px;
+  background: rgba(11, 15, 26, 0.88);
+  border: 1px solid rgba(255,255,255,0.1);
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  white-space: nowrap;
+  transition: opacity 0.6s, transform 0.6s;
+  pointer-events: none;
+}
+
+.vr-hint.is-hidden { opacity: 0; transform: translate(-50%, 10px); }
+
+.vr-hint kbd {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0 0.3em;
+  border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.25);
+  font: inherit;
+  font-size: 0.8em;
+  text-align: center;
+}
+
+.vr-hint-icon {
+  display: inline-block;
+  width: 12px;
+  height: 18px;
+  margin-right: 0.45rem;
+  vertical-align: -3px;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+  position: relative;
+}
+
+.vr-hint-icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 3px;
+  width: 2px;
+  height: 4px;
+  margin-left: -1px;
+  background: #cbd5e1;
+  border-radius: 2px;
+  animation: vr-wheel 1.6s ease-in-out infinite;
+}
+
+@keyframes vr-wheel {
+  0% { opacity: 0; transform: translateY(-2px); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(6px); }
+}
+
+/* hall buttons: one large numbered button per talk, along the bottom */
+.vr-halls {
+  position: absolute;
+  left: calc(50% + var(--shift));
+  bottom: 20px;
+  transform: translateX(-50%);
+  padding: 0.45rem 0.6rem;
+  border-radius: 99px;
+  background: rgba(11, 15, 26, 0.86);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+
+.vr-halls,
+.vr-halls ol {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.vr-halls ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.vr-hall-btn {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.vr-hall-num {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  background: rgba(255,255,255,0.05);
+  color: var(--accent);
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.25s, background 0.25s, color 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+
+.vr-hall-btn:hover .vr-hall-num,
+.vr-hall-btn:focus-visible .vr-hall-num {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.vr-hall-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.vr-hall-btn.is-active .vr-hall-num {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #0b0f1a;
+  transform: scale(1.12);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent), 0 0 26px var(--accent);
+}
+
+.vr-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: rgba(255,255,255,0.05);
+}
+
+.vr-progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #ec4899, var(--accent));
+  box-shadow: 0 0 12px var(--accent);
+}
+
+/* ==========================================================================
+   Talk details placed in the room
+   ========================================================================== */
+
+/* Marquee above the screen: the talk title, in neon (event + year on top) */
+.vr-marquee {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 0 40px;
+  text-align: center;
+  white-space: normal;
+  letter-spacing: 0;
+  text-transform: none;
+  text-shadow: none;
+  cursor: pointer;
+}
+
+.vr-mq-event {
+  font: 600 36px/1 "Oswald", "Arial Narrow", sans-serif;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--accent) 45%, #fff);
+  text-shadow: 0 0 8px var(--accent), 0 0 18px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.vr-mq-event em {
+  font-style: normal;
+  color: #fff;
+}
+
+.vr-mq-title {
+  font-family: "Bebas Neue", Impact, "Arial Narrow Bold", sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: #fff;
+  text-shadow:
+    0 0 4px #fff,
+    0 0 16px var(--accent),
+    0 0 38px var(--accent);
+}
+
+/* ---------- Caption: current talk, above the hall buttons ---------- */
+.vr-caption {
+  display: none;
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 5.2rem;
+  margin: 0 auto;
+  max-width: 34rem;
+  padding: 0.75rem 1rem 0.7rem;
+  border: 0;
+  border-radius: 14px;
+  border-top: 3px solid var(--accent);
+  background: rgba(11, 15, 26, 0.92);
+  color: #fff;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 12px 34px rgba(0,0,0,0.5);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+/* wide windows show When / Where on the stage steps instead */
+@media (max-width: 899px) {
+  .vr.is-ready .vr-caption { display: block; }
+}
+
+
+.vr-cap-meta {
+  display: block;
+  font: 400 0.85rem/1.35 "Oswald", "Arial Narrow", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+}
+
+.vr-cap-more {
+  display: block;
+  margin-top: 0.3rem;
+  font: 600 0.68rem/1 "Oswald", "Arial Narrow", sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.vr.is-program .vr-caption { opacity: 0; transform: translateY(10px); pointer-events: none; }
+
+/* ---------- Details button (next to the hall buttons) ---------- */
+.vr-details-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 3.25rem;
+  margin-left: 0.2rem;
+  padding: 0 1.1rem 0 0.9rem;
+  border-radius: 14px;
+  border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 22%, rgba(11, 15, 26, 0.6));
+  color: #fff;
+  font: 600 0.82rem/1 "Oswald", "Arial Narrow", sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 40%, transparent);
+  transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+.vr-details-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.vr-details-btn:hover,
+.vr-details-btn:focus-visible {
+  background: color-mix(in srgb, var(--accent) 45%, rgba(11, 15, 26, 0.6));
+  transform: translateY(-2px);
+  box-shadow: 0 0 26px var(--accent);
+}
+
+.vr-details-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.vr.is-program .vr-details-btn {
+  background: var(--accent);
+  color: #0b0f1a;
+}
+
+/* ---------- Program booklet (opens from Details) ---------- */
+.vr.is-ready .vr-panel {
+  position: absolute;
+  left: 50%;
+  bottom: 6.2rem;
+  width: min(760px, calc(100% - 2rem));
+  height: min(68%, 640px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.vr.is-ready .vr-talk {
+  position: absolute;
+  inset: auto 0 0 0;
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.6rem 1.8rem 1.4rem;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 55%),
+    rgba(10, 8, 16, 0.97);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-top: 4px solid var(--accent);
+  box-shadow: 0 24px 70px rgba(0,0,0,0.7), 0 0 40px color-mix(in srgb, var(--accent) 20%, transparent);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(24px);
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--accent) 50%, transparent) transparent;
+}
+
+.vr.is-ready.is-program .vr-talk.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s;
+}
+
+.vr.is-ready .vr-art,
+.vr.is-ready .vr-more { display: none; }
+
+.vr-close {
+  display: none;
+}
+
+.vr.is-ready .vr-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin: -0.6rem -0.8rem 0 0.8rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(11, 15, 26, 0.85);
+  color: #fff;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.vr.is-ready .vr-close:hover,
+.vr.is-ready .vr-close:focus-visible { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 35%, #0b0f1a); }
+
+.vr.is-ready .vr-poster .vr-eyebrow {
+  margin: 0 0 0.6rem;
+  font: 500 0.75rem/1.3 "Oswald", "Arial Narrow", sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+}
+
+.vr.is-ready .vr-poster .vr-now { color: var(--accent); }
+.vr.is-ready .vr-poster .vr-hallno { margin: 0 0.4rem; padding: 0.1rem 0.55rem; }
+
+.vr.is-ready .vr-poster .vr-title {
+  margin: 0 0 0.9rem;
+  font-family: "Bebas Neue", Impact, "Arial Narrow Bold", sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  line-height: 0.98;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: #fff;
+}
+
+.vr.is-ready .vr-poster .vr-meta {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.6rem 1.2rem;
+  margin: 0 0 1rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  font: 400 0.86rem/1.4 "Oswald", "Arial Narrow", sans-serif;
+  letter-spacing: 0.04em;
+  color: #e5e7eb;
+}
+
+.vr.is-ready .vr-poster .vr-meta li { color: inherit; }
+
+.vr.is-ready .vr-poster .vr-meta span {
+  display: block;
+  min-width: 0;
+  margin-bottom: 0.15rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+  opacity: 1;
+}
+
+.vr.is-ready .vr-poster .vr-meta .vr-code {
+  display: inline;
+  margin: 0;
+  font-size: inherit;
+  letter-spacing: 0.06em;
+  color: #fff;
+}
+
+.vr.is-ready .vr-poster .vr-links { margin-top: 0.8rem; }
+
+.vr-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Tablet / phone ---------- */
+@media (max-width: 899px) {
+  .vr { --vy: 40%; }
+
+  .vr-halls { bottom: 0.7rem; padding: 0.35rem 0.5rem; gap: 0.45rem; }
+  .vr-halls ol { gap: 0.45rem; }
+  .vr-hall-num { width: 2.5rem; height: 2.5rem; font-size: 0.9rem; }
+  .vr-details-btn { width: 2.5rem; height: 2.5rem; padding: 0; justify-content: center; border-radius: 12px; margin-left: 0; }
+  .vr-details-btn span { display: none; }
+
+  .vr-hint { bottom: auto; top: 0.9rem; left: 0.9rem; transform: none; white-space: normal; max-width: calc(100% - 1.8rem); font-size: 0.78rem; }
+  .vr-hint.is-hidden { transform: translateY(-8px); }
+  .vr-hint kbd { display: none; }
+
+  .vr.is-ready .vr-panel {
+    bottom: 4.6rem;
+    width: calc(100% - 1.2rem);
+    height: 74%;
+  }
+
+  .vr.is-ready .vr-talk { padding: 1.2rem 1.1rem 1rem; }
+  .vr.is-ready .vr-poster .vr-title { font-size: 1.8rem; }
+  .vr.is-ready .vr-links a { font-size: 0.8rem; padding: 0.35rem 0.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vr-hint-icon::after { animation: none; }
+  .vr.is-ready .vr-talk,
+  .vr-caption { transition: none; }
+}
+
+/* Keep the 3D scene in its own layer, under the text and controls
+   (Chrome otherwise can paint the 3D layers over later siblings). */
+.vr.is-ready .vr-scene { z-index: 0; isolation: isolate; }
+.vr.is-ready .vr-vignette { z-index: 1; transform: translateZ(0); }
+.vr.is-ready .vr-panel { z-index: 3; transform: translate3d(-50%, 0, 0); }
+.vr.is-ready .vr-hud { z-index: 4; transform: translateZ(0); }
+
+.vr.is-program .vr-hint { opacity: 0; }
+
+/* the scroll hint's little wheel stops animating once the hint has gone */
+.vr-hint.is-hidden .vr-hint-icon::after,
+.vr.is-program .vr-hint-icon::after { animation: none; }
+
+/* ---------- Lite mode (slower computers, set by the script) ----------
+   Fewer soft glows and blurred shadows: these are repainted as the
+   camera moves, and cost the most on a weak graphics chip. */
+.vr.is-lite .vr-screen {
+  box-shadow: none;
+}
+.vr.is-lite .vr-screen::after,
+.vr.is-lite .vr-floor-glow { display: none; }
+.vr.is-lite .vr-marquee,
+.vr.is-lite .vr-mq-event,
+.vr.is-lite .vr-mq-title { text-shadow: none; }
+.vr.is-lite .vr-sconce { box-shadow: none; }
+
+/* ---------- Steps below the screen: When (upper) and Where (stage front) ---------- */
+.vr-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* the two steps and the stage front glow from their top edge, in the hall's colour */
+.vr-step,
+.vr-stage-front {
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--accent) 16%, #1c1424),
+    color-mix(in srgb, var(--accent) 4%, #120c18) 70%);
+  box-shadow:
+    0 -6px 14px -10px color-mix(in srgb, var(--accent) 40%, transparent),
+    inset 0 10px 12px -10px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.vr-step-tread { background: color-mix(in srgb, var(--accent) 22%, #1e1626); }
+
+.vr.is-lite .vr-step,
+.vr.is-lite .vr-stage-front { box-shadow: none; }
+
+.vr-step-text {
+  font: 500 22px/1 "Oswald", "Arial Narrow", sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--accent) 45%, #fff); /* same as the event line above the screen */
+}
+
+.vr-step.is-where .vr-step-text { font-size: 26px; }
+
+/* ---------- Hall button filling while you walk to that hall ---------- */
+.vr-hall-btn.is-going .vr-hall-num {
+  transform: scale(1.12);
+  border-color: var(--accent);
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+  background: linear-gradient(to top,
+    var(--accent) calc(var(--fill, 0) * 100%),
+    rgba(255,255,255,0.05) calc(var(--fill, 0) * 100%));
+  transition: none;
+}
+
+/* The hall is the whole page: no site footer to scroll on to after the last
+   hall (kept when 3D is unavailable and the talks show as a plain list). */
+body:has(#vr.is-ready) > footer { display: none; }

@@ -1,96 +1,99 @@
 ---
 layout: base.njk
 title: Speaker Gallery
+description: Walk through a virtual conference hall of Saurabh Bhatia's speaking sessions at Oracle AI World, Oracle CloudWorld and ODTUG Kscope.
 ---
-<!-- Speaker Gallery color bar -->
+{#
+  Immersive "walk the hall" version of the Speaker Gallery.
+  This is the main Speaker Gallery (/speaker-gallery/); the earlier card
+  version now lives at /speaker-gallery2/ (src/speaker-gallery2.njk).
+  Talks come from src/_data/speakingEngagements.json (newest first).
+  Without JavaScript or 3D support the talks render as a plain list of cards.
+#}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/speaker-gallery2.css" />
 
-<section class="speaker-gallery-section">
-  <article class="presentation-left">
-    <!-- 2026 Oracle AI World (newest) -->
-    <img src="/assets/images/cognizant-2026.jpg" alt="Cognizant Oracle AI World 2026" style="max-width:480px;height:auto;object-fit:contain;border-radius:6px;padding:16px;">
-    <div class="presentation-content">
-      <h3 style="color:#ec4899;font-size:1.25rem;margin-bottom:0.5rem;">Parts, Shipments, and Payments: Scaling the AI-Powered Back Office [SPO2457]</h3>
-      <p class="presentation-partner" style="color:#f59e0b;font-size:1rem;margin-bottom:0.5rem;">Partner: Cognizant</p>
-      <p class="presentation-date" style="color:#8b5cf6;font-size:1rem;margin-bottom:0.5rem;">Date: Tuesday, October 27, 2026 - 8:00 a.m. - 8:45 a.m. PDT</p>
-      <p class="presentation-location" style="color:#14b8a6;font-size:1rem;margin-bottom:0.5rem;">📍 Oracle AI World, Las Vegas, NV (Titian 2302, Level 2)</p>
-      <p style="font-size:1.05rem;color:#e5e7eb;margin-bottom:0.5rem;">AI-powered back-office automation across auto service, global logistics, and alternative asset management, with processes that must be accurate, secure, and scalable.</p>
-      <p style="font-size:1.05rem;color:#e5e7eb;">Auto service, global logistics, and alternative asset management look nothing alike, yet each runs on thousands of back-office processes that must be accurate, secure, and scalable. Hear from Monro’s CIO and leaders at OIA Global and Blue Owl Capital on how they use Oracle Fusion Cloud to simplify the enterprise core, and how AI helps automate transactions, orchestrate workflows, and reduce manual effort. Moderated by Cognizant, the panel shares what worked, what was hard, and how to build a foundation ready for AI-driven operations. Leave with practical lessons for your own roadmap.</p>
-      <p style="margin-top:0.75rem;display:flex;gap:1.25rem;flex-wrap:wrap;align-items:center;">
-        <a href="https://www.cognizant.com/us/en/cmp/oracle-ai-world-2026" style="color:#ec4899;text-decoration:underline;" target="_blank" rel="noopener">View Presentation</a>
-        <span style="color:#64748b;">|</span>
-        <a href="https://reg.rf.oracle.com/flow/oracle/oaiw26/catalog/page/catalog/session/1786559045905001XIBY" style="color:#ec4899;text-decoration:underline;" target="_blank" rel="noopener">Session Catalog</a>
-      </p>
-    </div>
-  </article>
+<section class="vr" id="vr" aria-label="Speaker Gallery: virtual conference hall">
+  <div class="vr-track">
+    <div class="vr-viewport">
+      <div class="vr-scene" aria-hidden="true">
+        <div class="vr-world"></div>
+      </div>
+      <div class="vr-vignette" aria-hidden="true"></div>
 
-  <article class="presentation-right">
-    <!-- 2025 Oracle AI World -->
-    <img src="/assets/images/cognizant-2025b.jpeg" alt="Cognizant Oracle AI World 2025" style="max-width:480px;height:auto;object-fit:contain;border-radius:6px;padding:16px;">
-    <div class="presentation-content">
-      <h3 style="color:#ec4899;font-size:1.25rem;margin-bottom:0.5rem;">Scaling AI Innovation: From Digital Experiments to Enterprise Transformation [SOL4102]</h3>
-      <p class="presentation-partner" style="color:#f59e0b;font-size:1rem;margin-bottom:0.5rem;">Partner: Cognizant</p>
-      <p class="presentation-date" style="color:#8b5cf6;font-size:1rem;margin-bottom:0.5rem;">Date: Wednesday, October 15, 2025 - 3:45 p.m. - 4:30 p.m. PDT</p>
-      <p class="presentation-location" style="color:#14b8a6;font-size:1rem;margin-bottom:0.5rem;">📍 Oracle AI World, Las Vegas, NV</p>
-      <p style="font-size:1.05rem;color:#e5e7eb;">Senior leaders from industry giants and Cognizant pull back the curtain on their AI journeys with focus on Automating workflows, Data-driven insights, drive large-scale transformation, setting new standards for efficiency and growth.</p>
-      <ul style="margin-top:0.75rem;margin-bottom:0.75rem;padding-left:1.2em;color:#e5e7eb;">
-        <li>Cloud Transformation Strategy & Modernization</li>
-        <li>AI Adoption & Scaling</li>
-        <li>Data, Governance, & Risk</li>
-        <li>Organizational Impact & Future Vision</li>
-      </ul>
-      <p style="margin-top:0.75rem;"><a href="https://www.cognizant.com/us/en/cmp/oracle-ai-world" style="color:#ec4899;text-decoration:underline;" target="_blank" rel="noopener">View Presentation</a></p>
-    </div>
-  </article>
+      <div class="vr-hud">
+        <p class="vr-hint" id="vr-hint">
+          <span class="vr-hint-icon" aria-hidden="true"></span>
+          Scroll or swipe to walk the hall &middot; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to jump between talks
+        </p>
 
-  <article class="presentation-left">
-    <!-- 2024 ODTUG Kscope -->
-    <img src="/assets/images/centroid-2024.png" alt="Centroid Kscope24 Presentation" style="max-width:480px;height:auto;object-fit:contain;border-radius:6px;padding:16px;">
-    <div class="presentation-content">
-      <h3 style="color:#ec4899;font-size:1.25rem;margin-bottom:0.5rem;">Disrupting the Private Equity Industry with Variable Equity Ownership [SESS-269]</h3>
-      <p class="presentation-partner" style="color:#f59e0b;font-size:1rem;margin-bottom:0.5rem;">Partner: Centroid</p>
-      <p class="presentation-date" style="color:#8b5cf6;font-size:1rem;margin-bottom:0.5rem;">Date: Wednesday, July 17, 2024 – 11:30am – 12:00pm – Hermitage D</p>
-      <p class="presentation-location" style="color:#14b8a6;font-size:1rem;margin-bottom:0.5rem;">📍 ODTUG Kscope, Nashville, TN</p>
-      <p style="font-size:1.05rem;color:#e5e7eb;">This learning session will reveal how Blue Owl, a leading BDC franchise and direct lending platform with over $91.3 billion of assets under management, leveraged Financial Consolidation and Close (FCCS) and Enterprise Data Management (EDM) to:</p>
-      <ul style="margin-top:0.5rem;margin-bottom:0.5rem;padding-left:1.2em;color:#e5e7eb;">
-        <li>Address growth and automation needs – significant growth over the past three years necessitated automation tools for managing monthly close and reporting processes.</li>
-        <li>Create an industry-specific solution capable of addressing industry-specific use cases, including a highly complex equity ownership structure and extensive intercompany eliminations.</li>
-        <li>Provide operational improvements that reduced the close timeline and leveraged EDM effectively.</li>
-        <li>Attain future proof enhancements that supported plans for future phases including additional EDM enhancements and account reconciliations.</li>
-      </ul>
-      <p style="margin-top:0.75rem;"><a href="https://www.centroid.com/blog/join-centroid-at-kscope24-and-stay-ahead-of-the-curve-with-oracle-best-practices/" style="color:#ec4899;text-decoration:underline;" target="_blank" rel="noopener">View Presentation</a></p>
-    </div>
-  </article>
+        <p class="vr-live" id="vr-live" aria-live="polite"></p>
 
-  <article class="presentation-right">
-    <!-- 2023 Oracle Cloud World (EPMI) -->
-    <img src="/assets/images/epmi-2023.jpg" alt="EPMI Oracle Cloud World 2023 Presentation" loading="lazy" style="max-width:480px;height:auto;object-fit:contain;border-radius:6px;padding:16px;">
-    <div class="presentation-content">
-      <h3 style="color:#ec4899;font-size:1.25rem;margin-bottom:0.5rem;">Powering Private Equity: Blue Owl Streamlines Financial Close &amp; Data Management [THR2855]</h3>
-      <p class="presentation-partner" style="color:#f59e0b;font-size:1rem;margin-bottom:0.5rem;">Partner: EPMI</p>
-      <p class="presentation-date" style="color:#8b5cf6;font-size:1rem;margin-bottom:0.5rem;">Date: Wednesday, September 20, 2023 - 2:45 p.m. - 3:05 p.m. PDT</p>
-      <p class="presentation-location" style="color:#14b8a6;font-size:1rem;margin-bottom:0.5rem;">📍 Oracle Cloud World, Las Vegas, NV</p>
-      <p style="font-size:1.05rem;color:#e5e7eb;">Blue Owl Capital is disrupting the Private Equity industry with variable equity ownership and diversified options for partners and investors. They have scaled tremendously over the past 3 years and required automation tools to manage monthly close and reporting. Blue Owl and EPMI partnered to implement FCCS and EDM. This session will cover the lessons learned and industry best practices for Private Equity firms.</p>
-      <ul style="margin-top:0.5rem;margin-bottom:0.5rem;padding-left:1.2em;color:#e5e7eb;">
-        <li>EDM deployment between Cloud ERP and EPM</li>
-        <li>Highly complex equity ownership use case</li>
-        <li>Heavy intercompany eliminations</li>
-        <li>Reduced monthly close timeline by automating manual processes</li>
-        <li>Future phases to include additional EDM rollout and Account Reconciliations</li>
-      </ul>
-      <p style="margin-top:0.75rem;"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7110683567113834496/" style="color:#ec4899;text-decoration:underline;" target="_blank" rel="noopener">View Presentation</a></p>
-    </div>
-  </article>
+        <button type="button" class="vr-caption" id="vr-caption" aria-controls="vr-panel">
+          <span class="vr-cap-meta" id="vr-cap-meta"></span>
+          <span class="vr-cap-more">Tap for details</span>
+        </button>
 
-  <article class="presentation-left">
-    <!-- 2023 Oracle Cloud World (Cognizant) oldest -->
-    <img src="/assets/images/cognizant-2023.jpeg" alt="Cognizant Presentation 2023" loading="lazy" style="max-width:480px;border-radius:6px;padding:16px;">
-    <div class="presentation-content">
-      <h3 style="color:#ec4899;font-size:1.25rem;margin-bottom:0.5rem;">How Blue Owl Capital Simplified Intangible Assets with Oracle Cloud Assets [CPT3471]</h3>
-      <p class="presentation-partner" style="color:#f59e0b;font-size:1rem;margin-bottom:0.5rem;">Partner: Cognizant</p>
-      <p class="presentation-date" style="color:#8b5cf6;font-size:1rem;margin-bottom:0.5rem;">Date: Thursday, September 21, 2023 - 1:40 p.m. - 2:00 p.m. PDT</p>
-      <p class="presentation-location" style="color:#14b8a6;font-size:1rem;margin-bottom:0.5rem;">📍 Oracle Cloud World, Las Vegas, NV</p>
-      <p style="font-size:1.05rem;color:#e5e7eb;">Does your organization manage intangible assets and struggle with maintaining an amortization schedule? Learn how Blue Owl Capital leveraged the native functionality of Oracle Cloud Assets to manage daily amortization schedules and enable useful life for intangible assets.</p>
-      <p style="margin-top:0.75rem;"><a href="/blog/simplified-intangible-assets-with/" style="color:#ec4899;text-decoration:underline;">Read Session Summary</a></p>
+        <nav class="vr-halls" aria-label="Talks">
+          <ol>
+            {% for t in speakingEngagements %}
+            <li>
+              <button type="button" class="vr-hall-btn" data-index="{{ loop.index0 }}" style="--accent: {{ t.accent }}" aria-label="Hall {{ loop.index }}: {{ t.year }} {{ t.event }}, {{ t.title }}">
+                <span class="vr-hall-num">{{ "0" if loop.index < 10 }}{{ loop.index }}</span>
+              </button>
+            </li>
+            {% endfor %}
+          </ol>
+          <button type="button" class="vr-details-btn" id="vr-details" aria-expanded="false" aria-controls="vr-panel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg>
+            <span>Details</span>
+          </button>
+        </nav>
+
+        <div class="vr-progress" aria-hidden="true"><span id="vr-progress-bar"></span></div>
+      </div>
+
+      <div class="vr-panel" id="vr-panel">
+        {% for t in speakingEngagements %}
+        <article class="vr-talk" data-hall="talk-{{ t.id }}" style="--accent: {{ t.accent }}"
+          data-image="{{ t.image }}" data-alt="{{ t.imageAlt }}" data-year="{{ t.year }}"
+          data-event="{{ t.event }}" data-code="{{ t.code }}" data-accent="{{ t.accent }}"
+          data-partner="{{ t.partner }}" data-day="{{ t.day }}" data-time="{{ t.time }}" data-location="{{ t.location }}">
+          <div class="vr-poster">
+            <button type="button" class="vr-close" aria-label="Close details">&times;</button>
+            <p class="vr-eyebrow"><span class="vr-now">Program</span> <span class="vr-hallno">Hall {{ "0" if loop.index < 10 }}{{ loop.index }}</span></p>
+            <div class="vr-art">
+              <img class="vr-talk-img" src="{{ t.image }}" alt="{{ t.imageAlt }}" loading="lazy" decoding="async">
+            </div>
+            <h2 class="vr-title">{{ t.title }}</h2>
+            <div class="vr-body">
+              {% for p in t.paragraphs %}<p>{{ p }}</p>{% endfor %}
+              {% if t.bullets.length %}
+              <ul class="vr-bullets">
+                {% for b in t.bullets %}<li>{{ b }}</li>{% endfor %}
+              </ul>
+              {% endif %}
+            </div>
+            <button type="button" class="vr-more" aria-expanded="false">More details</button>
+            <ul class="vr-meta">
+              <li class="vr-partner"><span>Partner</span> {{ t.partner }}</li>
+              <li class="vr-date"><span>When</span> {{ t.day }}<br>{{ t.time }}</li>
+              <li class="vr-loc"><span>Where</span> {{ t.location }}</li>
+              <li class="vr-ev"><span>Event</span> {{ t.event }} {{ t.year }} &middot; <span class="vr-code">{{ t.code }}</span></li>
+            </ul>
+            <p class="vr-links">
+              {% for l in t.links %}
+              <a href="{{ l.url }}"{% if not l.internal %} target="_blank" rel="noopener"{% endif %}>{{ l.label }}{% if not l.internal %} <span aria-hidden="true">&#8599;</span>{% endif %}</a>
+              {% endfor %}
+            </p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
     </div>
-  </article>
+  </div>
 </section>
+
+<script src="/assets/js/speaker-gallery2.js" defer></script>
