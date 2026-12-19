@@ -439,12 +439,23 @@
     z-index: 1;
 }
 
+.journey-summary-heading {
+    margin: 1rem 0 0.5rem;
+    font-size: 1.4rem;
+    color: var(--accent-gold);
+}
+
 .journey-summary-text {
     font-size: 1.15rem;
     color: var(--text-secondary);
     line-height: 1.8;
     position: relative;
     z-index: 2;
+}
+
+.journey-summary-kicker {
+    color: var(--accent-gold);
+    font-weight: 600;
 }
 
 /* Responsive Design */
